@@ -30,6 +30,7 @@ def setup_content() -> None:
     """Give a new live site its starting ensembles, repertoire and settings. Never touches existing content."""
     content.start_live(Store("live"))
     content.add_musicians(Store("live"))
+    content.add_groups(Store("live"))
     db.session.commit()
 
 

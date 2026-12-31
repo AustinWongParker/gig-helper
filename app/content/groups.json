@@ -1,0 +1,56 @@
+{
+ "ensembles": [
+  {
+   "id": "brenda-rengel-trio",
+   "name": "Brenda Rengel Trío",
+   "line": "Violin, Venezuelan cuatro and double bass",
+   "price": 0,
+   "hour": 0,
+   "art": "cuatro",
+   "tune": "romance",
+   "about": "Violinist Brenda Rengel with Miguel Siso on cuatro and Freddy Adrian on double bass, playing Venezuelan music with a touch of jazz.",
+   "options": [],
+   "videos": [
+    {"title": "La Reina y el Rey", "url": "https://www.youtube.com/watch?v=Rh1uABZmFA4"},
+    {"title": "Noche", "url": "https://www.youtube.com/watch?v=sMLjEhcJ3UE"},
+    {"title": "El Nené Chimbanglero", "url": "https://www.youtube.com/watch?v=dA0T1hNIHPU"}
+   ]
+  },
+  {
+   "id": "brenda-rengel-jorge-torres",
+   "name": "Brenda Rengel and Jorge Torres",
+   "line": "Violin and mandolin",
+   "price": 0,
+   "hour": 0,
+   "art": "violin",
+   "tune": "romance",
+   "about": "A violin and mandolin duo: Brenda Rengel with mandolinist and composer Jorge Torres.",
+   "options": [],
+   "videos": [{"title": "En Unos Minutos", "url": "https://www.youtube.com/watch?v=UuAxd4Hhv7w"}]
+  },
+  {
+   "id": "caracas-trio-ruben-rengel",
+   "name": "Caracas Trio with Rubén Rengel",
+   "line": "Violin, keyboard, xylomarimba, percussion and Venezuelan cuatro",
+   "price": 0,
+   "hour": 0,
+   "art": "caracas",
+   "tune": "saints",
+   "about": "The New York group Caracas Trio (Gabriel Chakarji, Juan Diego Villalobos and Daniel Prim) with guests Rubén Rengel on violin and Yilmer Vivas on cuatro, playing Venezuelan folk music in new arrangements.",
+   "options": [],
+   "videos": [{"title": "Quirpa", "url": "https://www.youtube.com/watch?v=0qU_9znmoW4"}]
+  },
+  {
+   "id": "ruben-rengel-quartet",
+   "name": "String quartet with Rubén Rengel",
+   "line": "Two violins, viola and cello",
+   "price": 0,
+   "hour": 0,
+   "art": "quartet",
+   "tune": "canon",
+   "about": "Rubén Rengel and Tien-Hsin Cindy Wu on violin, Ramón Carrero-Martínez on viola and Josh Halpern on cello, filmed live at a Cultural Caravan concert in September 2025.",
+   "options": [],
+   "videos": [{"title": "Turina: La oración del torero", "url": "https://www.youtube.com/watch?v=QF4iZ6xJoXc"}]
+  }
+ ]
+}

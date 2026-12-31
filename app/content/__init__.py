@@ -39,6 +39,16 @@ def add_musicians(store) -> None:
     store.put("settings", {"id": "musicians-added"})
 
 
+def add_groups(store) -> None:
+    """Groups our musicians really play in. Added once, like the musicians. Their prices are for the administrator to set."""
+    if store.get("settings", "groups-added"):
+        return
+    for g in _load("groups.json")["ensembles"]:
+        if store.get("ensemble", g["id"]) is None:
+            store.put("ensemble", g)
+    store.put("settings", {"id": "groups-added"})
+
+
 def _day(mark: str, today: date) -> str:
     """'day:-3' is three days ago; 'sat:1' is the Saturday after next Saturday."""
     kind, _, rest = mark.partition(":")
@@ -62,6 +72,7 @@ def fill_demo(store, today: date) -> None:
         for item in items:
             store.put(kind, {"lang": "en", **item} if kind in ("artist", "client") else item)
     add_musicians(store)
+    add_groups(store)
     for b in demo["bookings"]:
         b = {**EMPTY, **b, "date": _day(b["date"], today), "touched": _day(b["touched"], today)}
         b["dep"] = 0 if b["status"] == "request" else round(b["total"] * 0.3)

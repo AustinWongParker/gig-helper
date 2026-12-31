@@ -6,6 +6,9 @@ NAMES = {  # starter ensembles; a name you type yourself is used as it is
     "Violin and cello duo": ("Dúo de violín y violonchelo", "Duo violon et violoncelle"),
     "Jazz trio": ("Trío de jazz", "Trio de jazz"),
     "Guitar and violin duo": ("Dúo de guitarra y violín", "Duo guitare et violon"),
+    "Brenda Rengel and Jorge Torres": ("Brenda Rengel y Jorge Torres", "Brenda Rengel et Jorge Torres"),
+    "Caracas Trio with Rubén Rengel": ("Caracas Trio con Rubén Rengel", "Caracas Trio avec Rubén Rengel"),
+    "String quartet with Rubén Rengel": ("Cuarteto de cuerdas con Rubén Rengel", "Quatuor à cordes avec Rubén Rengel"),
     "Harp and violin duo": ("Dúo de arpa y violín", "Duo harpe et violon"),
 }
 DAYS = {"en": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday", "es": "lunes martes miércoles jueves viernes sábado domingo",

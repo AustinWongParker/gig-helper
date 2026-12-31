@@ -14,7 +14,7 @@ from .state import answer
 
 bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 ZONES = frozenset(available_timezones())
-ARTS = ("quartet", "trio", "duo", "jazz", "spanish", "harp", "violin", "cello", "viola", "piano", "solharp", "guitar", "bass", "drums", "voice", "dj")
+ARTS = ("quartet", "trio", "duo", "jazz", "spanish", "harp", "cuatro", "caracas", "violin", "cello", "viola", "piano", "solharp", "guitar", "bass", "drums", "voice", "dj")
 TUNES = ("canon", "ode", "minuet", "saints", "romance", "green")
 WARN = "The email could not be sent. Check the client's address, then use Send again on the event page."
 

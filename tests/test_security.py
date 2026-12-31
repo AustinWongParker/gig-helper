@@ -109,7 +109,7 @@ def test_typed_text_stays_text(admin, visitor, live, text):
     r = admin.post("/admin/quote", {**QUOTE, "clientId": b["clientId"], "rid": b["id"], "venue": text})
     assert r.status_code == 200
     assert "\n" not in mail.outbox[-1]["subject"] and "\r" not in mail.outbox[-1]["subject"]
-    assert len(live.all("ensemble")) == 6
+    assert len(live.all("ensemble")) == 10  # six starting ones and the musicians' four groups
 
 
 @pytest.mark.parametrize("url", ["javascript:alert(1)", "http://x.example", "https://x", "data:text/html,x", 'https://a.example/"onload="x', "https://a.example/ b", "//evil.example"])

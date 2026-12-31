@@ -129,6 +129,19 @@ def test_first_musicians_are_added_once(app, admin, live):
     assert {a["id"] for a in live.all("artist")} == {"brenda", "ruben"}
 
 
+def test_the_musicians_groups_are_added_once_without_a_price(app, admin, visitor, live):
+    from app import setup_content
+    with app.app_context():
+        setup_content()
+    groups = {e["id"]: e for e in live.all("ensemble") if "rengel" in e["id"]}
+    assert len(groups) == 4 and all(e["price"] == 0 and e["videos"] for e in groups.values())
+    assert set(groups) <= {e["id"] for e in visitor.state()["ensembles"]}
+    assert admin.send("DELETE", "/admin/ensemble/ruben-rengel-quartet").status_code == 200
+    with app.app_context():
+        setup_content()
+    assert live.get("ensemble", "ruben-rengel-quartet") is None
+
+
 def test_two_musicians_can_be_asked_for_together(admin, visitor, live):
     for key, price in (("brenda", 500), ("ruben", 700)):
         a = next(x for x in admin.state()["artists"] if x["id"] == key)
