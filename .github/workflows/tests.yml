@@ -1,4 +1,4 @@
-# Tests, and with "release" ticked also the release: UAT goes to main, and Render puts main online once these checks pass.
+# Tests, and with "release" ticked also the release: UAT goes to main and Render is told to put it online.
 # Releases are started by the team leader after the user approves that exact version (see CLAUDE.md, Releasing).
 name: Tests
 run-name: ${{ inputs.release && 'Release to the live site' || 'Tests' }}
@@ -45,13 +45,21 @@ jobs:
     needs: tests
     if: github.event_name == 'workflow_dispatch' && inputs.release
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Render's private deploy link is there
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          case "$HOOK" in
+            https://api.render.com/deploy/srv-*key=*) ;;
+            *) echo "The secret RENDER_DEPLOY_HOOK is missing or isn't a Render deploy hook (see docs/launch.md). Nothing was released."; exit 1 ;;
+          esac
       - name: Only the approved version, only from UAT
         env:
           APPROVED: ${{ inputs.commit }}
@@ -61,3 +69,17 @@ jobs:
           git merge-base --is-ancestor origin/main "$GITHUB_SHA" || { echo "main has changes that UAT doesn't."; exit 1; }
       - name: Move main to this version
         run: git push origin "$GITHUB_SHA:refs/heads/main"
+      # Render doesn't react by itself when this workflow moves main. The link works like a password: never print it.
+      - name: Tell Render to put it online
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -X POST "$HOOK&ref=$GITHUB_SHA") || true
+          case "$code" in 2??) echo "Render accepted the deploy." ;; *) echo "Render answered $code. main has moved, but the live site hasn't."; exit 1 ;; esac
+      - name: Wait until the live site runs this version
+        run: |
+          for i in $(seq 1 40); do
+            if curl -s --max-time 20 https://gig-helper.onrender.com/api/meta | grep -q "\"version\": *\"${GITHUB_SHA:0:7}\""; then echo "Live."; exit 0; fi
+            sleep 15
+          done
+          echo "Still not live after 10 minutes. Look at Render > gig-helper > Events."; exit 1

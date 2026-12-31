@@ -19,10 +19,13 @@ Do these in order. Type passwords and keys yourself, only on Render or Resend, n
 10. **Before the first real client:** decide about the web service. The free one sleeps when nobody visits, so the first visit is slow.
     If you stay on it, set the GitHub repository variable `SITE_URL` to `https://www.gig-helper.com`, so `wake.yml` keeps
     reminders going out. The database is already a paid one (about $6.30 a month), so it doesn't expire.
+11. **Releases that go live by themselves.** Render > gig-helper > Settings > Deploy Hook: copy the link. On GitHub: the repository's
+    Settings > Secrets and variables > Actions > New repository secret, name `RENDER_DEPLOY_HOOK`, paste the link. It works like a
+    password: anyone who has it can start a deploy. If it leaks, choose Regenerate hook on Render and replace the secret.
 
 ## Changing the site later
 
-Ask in the team leader's chat. The change lands on `UAT`, you try it, you say yes. GitHub then tests it, moves it to `main`, and Render puts it online. If a deploy goes wrong: Render >
+Ask in the team leader's chat. The change lands on `UAT`, you try it, you say yes. GitHub then tests it, moves it to `main`, tells Render to put it online and checks that it worked. If a deploy goes wrong: Render >
 gig-helper > Events > Rollback.
 
 ## Taking the Demo/Test button away

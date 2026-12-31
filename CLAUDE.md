@@ -68,7 +68,7 @@ The main folder stays on `main`. Work on `UAT` with `git -C <UAT folder>`.
 ### Releasing
 
 The user tests on UAT and says yes in the leader's chat. Everything after that is automatic: GitHub tests the version, moves `main`,
-and Render puts it online once the checks pass. Never push `main` by hand.
+tells Render to put it online (secret `RENDER_DEPLOY_HOOK`) and waits until the live site shows it. Never push `main` by hand.
 
 1. **Check UAT** before asking: no half-finished work (revert it first), tests pass, it runs without errors. Tell the user what to try.
    Pushes don't reliably start the tests on GitHub: run `gh workflow run tests.yml --ref UAT` after pushing `UAT`.
@@ -76,7 +76,7 @@ and Render puts it online once the checks pass. Never push `main` by hand.
    `gh workflow run tests.yml --ref UAT -f release=true -f commit=$(git rev-parse origin/UAT)`, then follow it with `gh run view`.
    It stops by itself if tests fail or UAT moved.
 3. **Check the live site**: `/api/meta` shows the first 7 characters of the released commit (a deploy takes a few minutes), the home page and
-   sign-in page load. Then `git pull --ff-only` in the main folder, and report. If the version doesn't change, ask the user what Render's Events page says.
+   sign-in page load. Then `git pull --ff-only` in the main folder, and report. If the release says Render didn't deploy, ask the user what Render's Events page says.
 4. **If the live site breaks**, tell the user and offer: at once, Render > gig-helper > Rollback (the user clicks it); then `git revert` on `UAT` and a normal release.
 
 Approval for one release does not cover the next one.
