@@ -3,7 +3,7 @@ from flask import Blueprint, abort, current_app, jsonify
 
 from .. import clean, mail
 from ..auth import who
-from ..bookings import EMPTY, today
+from ..bookings import EMPTY, act, busy_days, last_day, players, today
 from ..extensions import limiter
 from ..models import db
 from ..store import new_id
@@ -48,12 +48,21 @@ def request_quote():
     name, email = clean.text(d, "name", 80, need=True), clean.email(d)
     b = {
         "type": clean.choice(d, "type", clean.TYPES), "date": clean.day(d), "start": clean.clock(d, "start"),
-        "hours": clean.number(d, "hours", 1, 12, 2, step=.5), "ens": clean.choice(d, "ens", [e["id"] for e in store.all("ensemble")]),
+        "hours": clean.number(d, "hours", 1, 12, 2, step=.5), "ens": clean.text(d, "ens", 400),
         "venue": clean.text(d, "venue", 160), "notes": clean.text(d, "notes", 1500, lines=True),
     }
     phone, lang = clean.text(d, "phone", 40), clean.choice(d, "lang", clean.LANGS, "en")
     if b["date"] < today(store):
         abort(400, "Please choose a date in the future.")
+    chosen = act(store, b["ens"])
+    crew = players(chosen["id"]) if chosen else []
+    if not chosen or not all(store.get("artist", a).get("public") for a in crew):
+        abort(400, "Choose an ensemble or a musician.")
+    if crew and b["date"] > last_day(store):
+        abort(400, "Musicians can be booked up to 12 months ahead.")
+    if any(b["date"] in busy_days(store).get(a, ()) for a in crew):
+        abort(409, "That day has just been taken. Please choose another one.")
+    b |= {"ens": chosen["id"], "crew": crew}
     if _gate(d):
         # An address already on file keeps its details: a stranger typing it can't change them.
         c = find_client(store, email) or new_client(store, name, email, phone, lang, from_form=True)

@@ -1,15 +1,17 @@
-// "What's new" in the footer. Newest first. Add a row [English, Spanish, French], starting with a capital, for every change visitors can see.
+// "What's new" in the footer. Newest first; the first entry is the website's version number.
+// Every change visitors can see gets a row [English, Spanish, French], starting with a capital. After a release, the next change starts a new entry.
 const NEWS = [
-  { date: '2026-12-31', items: [
-    ['What’s new: a list of every update, here at the bottom of the page.', 'Novedades: una lista de todas las actualizaciones, aquí al pie de la página.', 'Nouveautés : la liste de toutes les mises à jour, ici en bas de page.'],
-    ['A new welcome on the home page for clients, musicians and coordinators.', 'Una nueva bienvenida en la página de inicio para clientes, músicos y coordinadores.', 'Un nouvel accueil sur la page d’accueil pour les clients, musiciens et coordinateurs.'],
-    ['A cuatro joins the cello in the home page picture.', 'Un cuatro acompaña al violonchelo en la imagen de inicio.', 'Un cuatro rejoint le violoncelle dans l’image d’accueil.'],
-    ['Sample videos by Brenda Rengel on the ensembles.', 'Videos de ejemplo de Brenda Rengel en los ensambles.', 'Des vidéos d’exemple de Brenda Rengel pour les ensembles.'],
-    ['Icons that link to each of our social media pages.', 'Iconos con enlace a cada una de nuestras redes sociales.', 'Des icônes qui mènent à chacun de nos réseaux sociaux.'],
+  { version: '1.1', date: '2026-12-31', items: [
+    ['Choose Musician: meet our musicians, see which days are free and ask for a date.', 'Elegir músico: conozca a nuestros músicos, vea qué días están libres y solicite una fecha.', 'Choisir un musicien : découvrez nos musiciens, voyez leurs jours libres et demandez une date.'],
+    ['Choose several musicians to put together a duo, a trio or more, with one request.', 'Elija varios músicos para formar un dúo, un trío o más, con una sola solicitud.', 'Choisissez plusieurs musiciens pour former un duo, un trio ou plus, avec une seule demande.'],
+    ['Home: a new welcome for clients, musicians and coordinators, in a picture that fills the screen.', 'Inicio: una nueva bienvenida para clientes, músicos y coordinadores, con una imagen que llena la pantalla.', 'Accueil : un nouveau message pour les clients, musiciens et coordinateurs, avec une image plein écran.'],
+    ['Home: a cuatro joins the cello.', 'Inicio: un cuatro acompaña al violonchelo.', 'Accueil : un cuatro rejoint le violoncelle.'],
+    ['Ensembles: sample videos by Brenda Rengel.', 'Ensambles: videos de ejemplo de Brenda Rengel.', 'Ensembles : vidéos d’exemple de Brenda Rengel.'],
     ['One simpler menu bar, with sign-in and languages side by side.', 'Una sola barra de menú más sencilla, con el ingreso y los idiomas juntos.', 'Une seule barre de menu, plus simple, avec la connexion et les langues côte à côte.'],
+    ['The version number and this list, at the bottom of every page.', 'El número de versión y esta lista, al pie de cada página.', 'Le numéro de version et cette liste, en bas de chaque page.'],
   ] },
-  { date: '2026-12-30', items: [
+  { version: '1.0', date: '2026-12-30', items: [
     ['Welcome to gig-helper.com: watch the ensembles, request a quote and follow your event.', 'Le damos la bienvenida a gig-helper.com: vea los ensambles, solicite una cotización y siga su evento.', 'Bienvenue sur gig-helper.com : regardez les ensembles, demandez un devis et suivez votre événement.'],
-    ['The website speaks English, Spanish and French.', 'El sitio está en inglés, español y francés.', 'Le site est en anglais, espagnol et français.'],
+    ['The website is available in English, Spanish and French.', 'El sitio está disponible en inglés, español y francés.', 'Le site est disponible en anglais, espagnol et français.'],
   ] },
 ];

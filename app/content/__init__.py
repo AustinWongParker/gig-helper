@@ -10,6 +10,11 @@ DEFAULT_SETTINGS = {
 }
 
 
+def photos() -> list:
+    """The portraits in web/img/artists, to choose from on the artist form."""
+    return sorted(p.name for p in (HERE.parents[1] / "web" / "img" / "artists").glob("*.jpg"))
+
+
 def _load(name: str) -> dict:
     return json.loads((HERE / name).read_text(encoding="utf-8"))
 
@@ -22,6 +27,16 @@ def start_live(store) -> None:
         for item in data[key]:
             store.put(kind, item)
     store.put("settings", dict(DEFAULT_SETTINGS))
+
+
+def add_musicians(store) -> None:
+    """The first musicians on the Choose Musician page. Added once: deleting or changing one later is respected."""
+    if store.get("settings", "musicians-added"):
+        return
+    for m in _load("musicians.json")["musicians"]:
+        if store.get("artist", m["id"]) is None:
+            store.put("artist", m)
+    store.put("settings", {"id": "musicians-added"})
 
 
 def _day(mark: str, today: date) -> str:
@@ -46,6 +61,7 @@ def fill_demo(store, today: date) -> None:
                         ("artist", demo["artists"]), ("client", demo["clients"])):
         for item in items:
             store.put(kind, {"lang": "en", **item} if kind in ("artist", "client") else item)
+    add_musicians(store)
     for b in demo["bookings"]:
         b = {**EMPTY, **b, "date": _day(b["date"], today), "touched": _day(b["touched"], today)}
         b["dep"] = 0 if b["status"] == "request" else round(b["total"] * 0.3)

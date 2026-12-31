@@ -1,0 +1,81 @@
+{
+ "musicians": [
+  {
+   "id": "brenda",
+   "name": "Brenda Rengel",
+   "role": "Violin",
+   "place": "Texas",
+   "photo": "brenda-rengel.jpg",
+   "art": "violin",
+   "tune": "canon",
+   "lang": "en",
+   "email": "",
+   "phone": "",
+   "public": true,
+   "price": 0,
+   "hour": 0,
+   "bio": "A Venezuelan violinist who moves easily between classical, Latin, pop, country and folk music. Brenda trained in Caracas, has played in orchestras in Venezuela, Mexico and the United States, and was nominated for a Latin Grammy in 2020 for the album Soy Puro Teatro, a tribute to La Lupe.",
+   "website": "https://www.brendarengel.com/",
+   "instagram": "https://www.instagram.com/brendarengel/",
+   "youtube": "https://www.youtube.com/@brendarengel6032",
+   "videos": [
+    {
+     "title": "Brenda Rengel: La Reina y el Rey",
+     "url": "https://www.youtube.com/watch?v=Rh1uABZmFA4"
+    },
+    {
+     "title": "Brenda Rengel: Noche",
+     "url": "https://www.youtube.com/watch?v=lU8s6U_u61k"
+    }
+   ]
+  },
+  {
+   "id": "claudia",
+   "name": "Claudia Font Milano",
+   "role": "Violin",
+   "place": "Texas",
+   "photo": "claudia-font-milano.jpg",
+   "art": "violin",
+   "tune": "canon",
+   "lang": "en",
+   "email": "",
+   "phone": "",
+   "public": true,
+   "price": 0,
+   "hour": 0,
+   "bio": "A Venezuelan violinist based in Texas, known online as ClaudiaViolin. Claudia plays for weddings, cocktail hours and celebrations, and performs chamber music in concert.",
+   "website": "",
+   "instagram": "https://www.instagram.com/claudiafontm/",
+   "youtube": "",
+   "videos": []
+  },
+  {
+   "id": "ruben",
+   "name": "Rubén Rengel",
+   "role": "Violin",
+   "place": "",
+   "photo": "ruben-rengel.jpg",
+   "art": "violin",
+   "tune": "canon",
+   "lang": "en",
+   "email": "",
+   "phone": "",
+   "public": true,
+   "price": 0,
+   "hour": 0,
+   "bio": "A Venezuelan concert violinist and winner of the Robert F. Smith Prize at the 2018 Sphinx Competition. Rubén has been a soloist with the Philadelphia Orchestra, the Houston Symphony and the Detroit Symphony, and also plays jazz and Venezuelan folk music.",
+   "highlight": "Carnegie Hall, New York",
+   "highlightText": "On October 16, 2026, Rubén performed there with the Sphinx Virtuosi and gave the world premiere of an original piece, Encuentro.",
+   "highlightUrl": "https://www.carnegiehall.org/Calendar/2026/10/16/Sphinx-Virtuosi-0730PM",
+   "website": "https://www.rubenrengel.com/",
+   "instagram": "https://www.instagram.com/rubenrengelviolin/",
+   "youtube": "https://www.youtube.com/channel/UC2CyOlknEx_smYCC3Ss2zWA",
+   "videos": [
+    {
+     "title": "Rubén Rengel: Saint-Saëns, Violin Concerto No. 3",
+     "url": "https://www.youtube.com/watch?v=crEun0swGEo"
+    }
+   ]
+  }
+ ]
+}

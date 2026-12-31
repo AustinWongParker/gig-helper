@@ -28,6 +28,43 @@ def stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+SOLO = "solo-"  # a booking's `ens` is an ensemble's id, or this plus the chosen musicians' ids: solo-a, or solo-a+b for a duo
+MOST = 8  # musicians in one request
+
+
+def players(key: str) -> list:
+    """The musicians chosen by name in a booking's `ens`. Empty for an ensemble."""
+    return list(dict.fromkeys(key[len(SOLO):].split("+"))) if key.startswith(SOLO) else []
+
+
+def act(store: Store, key: str) -> dict | None:
+    """What a booking is for, with its prices: an ensemble, or one or more musicians chosen by name."""
+    if not key.startswith(SOLO):
+        return store.get("ensemble", key)
+    people = [store.get("artist", a) for a in players(key)]
+    if not all(people) or len(people) > MOST:
+        return None
+    names = [a["name"] for a in people]
+    return {"id": SOLO + "+".join(a["id"] for a in people), "name": " & ".join(x for x in (", ".join(names[:-1]), names[-1]) if x), "options": [],
+            "price": sum(a.get("price", 0) for a in people), "hour": sum(a.get("hour", 0) for a in people)}
+
+
+def last_day(store: Store) -> str:
+    """Musicians can be asked for up to 12 months ahead."""
+    now = today(store)
+    return f"{int(now[:4]) + 1}{now[4:]}"
+
+
+def busy_days(store: Store) -> dict:
+    """The days each musician is taken: {artist id: {dates}}. Only accepted and confirmed events hold a day."""
+    out, now = {}, today(store)
+    for b in store.all("booking"):
+        if b["status"] in ("accepted", "confirmed") and b["date"] >= now:
+            for key in {*b["crew"], *players(b["ens"])}:
+                out.setdefault(key, set()).add(b["date"])
+    return out
+
+
 def missing(b: dict) -> list:
     return [k for k in NEED if not b[k]]
 
@@ -54,7 +91,7 @@ def pieces(store: Store, b: dict) -> list:
 
 def letter(store: Store, b: dict, kind: str) -> dict:
     client = store.get("client", b["clientId"]) or {"name": "", "email": ""}
-    subject, text = letters.write(letters.KINDS[kind], b, client, store.get("ensemble", b["ens"]), [], site_url(),
+    subject, text = letters.write(letters.KINDS[kind], b, client, act(store, b["ens"]), [], site_url(),
                                   sign=signature(store.settings()))
     return {"to": client["email"], "s": subject, "t": text}
 
@@ -98,7 +135,7 @@ def send_due_reminders(store: Store) -> int:
             continue
         b["reminded"] = when
         email_client(store, b, "48-hour reminder")
-        ens, music = store.get("ensemble", b["ens"]), pieces(store, b)
+        ens, music = act(store, b["ens"]), pieces(store, b)
         for key in b["crew"]:
             a = store.get("artist", key)
             if a and a["email"]:

@@ -5,7 +5,8 @@ from flask import Blueprint, abort, jsonify, request
 
 from .. import clean
 from ..auth import require, who
-from ..bookings import EMPTY, confirm_if_ready, email_client, letter, letters, missing, price, today
+from ..bookings import EMPTY, act, confirm_if_ready, email_client, letter, letters, missing, players, price, today
+from ..content import photos
 from ..models import db
 from ..store import new_id
 from .public import find_client, new_client
@@ -39,7 +40,7 @@ def _save(b: dict, note: str = "", **extra):
 def quote():
     d, store = clean.body(), who().store
     s = store.settings()
-    ens = store.get("ensemble", clean.text(d, "ens", 40)) or abort(400, "Choose an ensemble.")
+    ens = act(store, clean.text(d, "ens", 400)) or abort(400, "Choose an ensemble or a musician.")
     fields = {
         "type": clean.choice(d, "type", clean.TYPES), "ens": ens["id"], "date": clean.day(d), "start": clean.clock(d, "start"),
         "hours": clean.number(d, "hours", 1, 12, 2, step=.5), "opts": clean.picks(d, "opts", [o[0] for o in ens["options"]]),
@@ -60,6 +61,8 @@ def quote():
             abort(409, "This event is already past the quote step.")
     else:
         b = {**EMPTY, "id": new_id(), "title": f"{client['name']}, {fields['type'].lower()}"}
+    was, now = players(b["ens"]), players(ens["id"])  # when other musicians are chosen, the team changes with them
+    b["crew"] = list(dict.fromkeys([a for a in b["crew"] if a not in was] + now))
     b |= fields | {"clientId": client["id"], "status": "sent", "touched": today(store)}
     b["total"] = price(b, ens, s)
     b["dep"] = round(b["total"] * s["deposit"] / 100)
@@ -163,7 +166,11 @@ def _shape(kind: str, d: dict) -> dict:
                 "website": clean.site(d, "website"), "notes": clean.text(d, "notes", 2000, lines=True), **person()}
     if kind == "artist":
         return {"name": clean.text(d, "name", 80, need=True), "role": clean.text(d, "role", 80, need=True), "bio": clean.text(d, "bio", 1500, lines=True),
-                "art": clean.choice(d, "art", ARTS), "tune": clean.choice(d, "tune", TUNES, "canon"), "videos": _videos(d), **person()}
+                "art": clean.choice(d, "art", ARTS), "tune": clean.choice(d, "tune", TUNES, "canon"), "videos": _videos(d),
+                "public": clean.flag(d, "public"), "photo": clean.choice(d, "photo", ["", *photos()], ""), "place": clean.text(d, "place", 80),
+                "price": clean.number(d, "price"), "hour": clean.number(d, "hour"),
+                "highlight": clean.text(d, "highlight", 80), "highlightText": clean.text(d, "highlightText", 300),
+                **{k: clean.link(d, k) for k in ("highlightUrl", "website", "instagram", "youtube")}, **person()}
     if kind == "ensemble":
         return {"name": clean.text(d, "name", 80, need=True), "line": clean.text(d, "line", 160), "about": clean.text(d, "about", 1500, lines=True),
                 "price": clean.number(d, "price"), "hour": clean.number(d, "hour"), "art": clean.choice(d, "art", ARTS),
@@ -192,7 +199,7 @@ def remove(kind, key):
     store = who().store
     if store.get(kind, key) is None:
         abort(404, "That entry no longer exists.")
-    used = {"client": lambda b: b["clientId"] == key, "ensemble": lambda b: b["ens"] == key}.get(kind)
+    used = {"client": lambda b: b["clientId"] == key, "ensemble": lambda b: b["ens"] == key, "artist": lambda b: key in players(b["ens"])}.get(kind)
     bookings = store.all("booking")
     if used and any(used(b) for b in bookings if b["status"] != "declined"):
         abort(409, "It is used by a booking, so it can't be deleted.")

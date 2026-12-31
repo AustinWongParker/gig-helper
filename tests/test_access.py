@@ -151,3 +151,16 @@ def test_demo_is_for_the_administrator_and_can_be_switched_off(app, world, visit
     s = world["admin"].state()
     assert s["me"]["demo"] is None and s["me"]["admin"] and not s["me"]["canDemo"]
     assert world["admin"].post("/demo/play", {"role": "admin"}).status_code == 404
+
+
+def test_profiles_show_only_public_fields_of_public_musicians(world, visitor, admin):
+    shown = visitor.state()["musicians"]
+    assert {m["id"] for m in shown} == {"brenda", "claudia", "ruben"}  # Max and Zoe are not on the website
+    assert set(shown[0]) == {"id", "name", "role", "bio", "art", "photo", "place", "highlight", "highlightText", "highlightUrl", "website", "instagram", "youtube", "videos", "busy"}
+    maxi = next(a for a in admin.state()["artists"] if a["id"] == world["max"])
+    assert admin.put(f"/admin/artist/{world['max']}", {**maxi, "public": True, "price": 777}).status_code == 200
+    text = str(visitor.state())
+    assert "Max" in text and "max@" not in text and "555-9" not in text and "777" not in text and "Ana" not in text
+    assert visitor.post("/requests", {"name": "X", "email": "x@x.example", "type": "Other", "date": "2099-01-01", "ens": "solo-" + "nobody"}).status_code == 400
+    for bad in ({"photo": "../../data/x.jpg"}, {"website": "javascript:alert(1)"}, {"highlightUrl": "javascript:alert(1)"}):
+        assert admin.put(f"/admin/artist/{world['max']}", {**maxi, **bad}).status_code == 400
