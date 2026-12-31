@@ -134,19 +134,27 @@ const casts = {
 };
 const scene = (k, label = '') => `<svg class="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${backs[casts[k][0]]}${casts[k][1]()}</svg>`;
 
-// Two layers: the background may be cropped to fill any screen, the instruments in front are always shown whole.
-const heroArt = () => {
-  const win = [...Array(7)].map((_, i) => arch(596 + i * 62, 506, 34, 74, '#ffe0ae')).join('');
-  return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and a cuatro in front of a villa lit for an evening party">
+// The villa on its own, 600 wide and standing on y = 430: arched double doors at the end of the road, which runs on below the drawing.
+const villa = () => {
+  const windows = [66, 128, 432, 494].map(x => arch(x - 5, 262, 50, 100, '#3b1230') + arch(x, 268, 40, 90, '#ffe0ae') + `<path d="M${x + 20},268 V358 M${x},312 H${x + 40}" stroke="#552042" stroke-width="3"/>`).join('');
+  const leaf = x => `<path d="M${x},316 h40 v44 h-40Z M${x},374 h40 v42 h-40Z" fill="#7a3519" stroke="#4a1a10" stroke-width="3"/>`;
+  const lamp = x => `<circle cx="${x}" cy="318" r="24" fill="#ffd9a0" opacity=".2"/><path d="M${x - 7},308 h14 l-3,22 h-8Z" fill="#ffe9c4"/><path d="M${x - 9},308 L${x},297 L${x + 9},308Z" fill="#24101f"/>`;
+  return `<path d="M222,430 H378 L980,1180 H-380Z" fill="#8f4a5f"/><path d="M222,430 H378 L392,448 H208Z" fill="#ffe0ae" opacity=".35"/>
+    <path d="M40,430 V226 H560 V430Z" fill="#552042"/><path d="M20,230 L72,176 H528 L580,230Z" fill="#3b1230"/>${windows}
+    <path d="M190,430 V132 H410 V430Z" fill="#6a2a52"/><path d="M168,138 L300,58 L432,138Z" fill="#3b1230"/><path d="M190,150 H410" stroke="#7f3a63" stroke-width="5"/><circle cx="300" cy="108" r="13" fill="#ffe0ae"/>
+    ${arch(224, 172, 152, 258, '#f3cfc0')}${arch(234, 182, 132, 248, '#4a1a10')}${arch(239, 187, 122, 243, '#9a4a22')}
+    <path d="M245,300 V248 a55,55 0 0 1 110,0 V300Z" fill="#ffe0ae"/><path d="M300,193 V300 M245,248 H355 M262,208 L300,248 L338,208" stroke="#9a4a22" stroke-width="5" fill="none"/><path d="M239,302 H361" stroke="#4a1a10" stroke-width="5"/>
+    ${leaf(249)}${leaf(311)}<path d="M300,302 V430" stroke="#4a1a10" stroke-width="5"/><circle cx="293" cy="368" r="4.5" fill="#ffd78a"/><circle cx="307" cy="368" r="4.5" fill="#ffd78a"/>
+    ${lamp(207)}${lamp(393)}<path d="M212,422 H388 V432 H212Z" fill="#f3cfc0"/><path d="M202,431 H398 V442 H202Z" fill="#d9a99f"/>`;
+};
+// Three layers: the landscape may be cropped to fill any screen; site.css puts the villa midway between the text and the instruments.
+const heroArt = () => `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and a cuatro in front of a villa lit for an evening party">
   <rect width="1440" height="900" fill="url(#dusk)"/><circle cx="640" cy="210" r="46" fill="#ffe9d6"/>
   <path d="M0,500 Q240,390 520,470 T1000,430 T1440,470 V900 H0Z" fill="#a9486a"/><path d="M0,570 Q260,480 560,560 T1440,520 V900 H0Z" fill="#7b2b50"/>
-  <path d="M560,640 V480 H1060 V640Z" fill="#552042"/><path d="M546,482 L600,438 H1020 L1074,482Z" fill="#3b1230"/><path d="M760,440 V392 H860 V440Z" fill="#552042"/><path d="M748,394 L810,360 L872,394Z" fill="#3b1230"/>${arch(792, 402, 36, 38, '#ffe0ae')}${win}
   ${[60, 150, 226, 470, 1120, 1210, 1330].map((x, i) => `<path d="M${x},680 Q${x - 26},${500 - i % 3 * 40} ${x},${400 - i % 3 * 46} Q${x + 26},${500 - i % 3 * 40} ${x},680Z" fill="${i % 2 ? '#431436' : '#54193f'}"/>`).join('')}
-  <path d="M0,650 Q500,600 1440,640 V900 H0Z" fill="#431436"/><path d="M640,630 Q700,640 540,900 H1010 Q850,700 900,630Z" fill="#d98784" opacity=".5"/>
-  <path d="M0,800 Q700,740 1440,790 V900 H0Z" fill="#260a20"/>${bulbs(1440, 170, 30, 50)}
-  </svg><svg class="scene front" viewBox="810 96 630 804" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+  <path d="M0,650 Q500,600 1440,640 V900 H0Z" fill="#431436"/><path d="M0,800 Q700,740 1440,790 V900 H0Z" fill="#260a20"/>${bulbs(1440, 170, 30, 50)}
+  </svg><svg class="house" viewBox="0 0 600 430" aria-hidden="true">${villa()}</svg><svg class="scene front" viewBox="810 96 630 804" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
   ${cuatro(1000, 540, 1.75, -18)}${strings(1226, 452, 2.38, 10, { pin: true })}${bow(1376, 610, 1.9, -7)}</svg>`;
-};
 
 // Platform logos in their own colors, 24 x 24 (shapes from simple-icons, CC0). Trademarks of their owners, used only to link to them.
 const NETICON = {
