@@ -22,7 +22,7 @@ Do these in order. Type passwords and keys yourself, only on Render or Resend, n
 
 ## Changing the site later
 
-Change on `UAT`, try it with `uat.bat`, then move it to `main`. Render deploys `main` by itself. If a deploy goes wrong: Render >
+Ask in the team leader's chat. The change lands on `UAT`, you try it, you say yes. GitHub then tests it, moves it to `main`, and Render puts it online. If a deploy goes wrong: Render >
 gig-helper > Events > Rollback.
 
 ## Taking the Demo/Test button away

@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "gig-helper", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "scripts\\run.bat"], "port": 5200, "autoPort": true, "env": { "GIGHELPER_ENV": "dev" } }
+    { "name": "gig-helper", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "scripts\\run.bat"], "port": 5200, "autoPort": true, "env": { "GIGHELPER_ENV": "dev" } },
+    { "name": "uat", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "..\\gig-helper-uat\\uat.bat"], "port": 5201, "env": { "PORT": "5201" } }
   ]
 }

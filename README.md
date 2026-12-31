@@ -5,8 +5,8 @@ and choose their music; musicians see their event sheets; the administrator runs
 
 ## Running it (Windows)
 
-Needs Python 3.12. Double-click `uat.bat`: it opens a test copy on http://localhost:5201. Put `ADMIN_EMAILS=you@example.com` in
-`data/.env` first. No real email is sent locally: sign-in codes are written to `data/dev-mail.log`.
+Needs Python 3.12. Double-click `uat.bat`: it opens a test copy on http://localhost:5201. Sign in as `admin@test.example`; the code is
+filled in for you. No real email is sent: it goes to `data/dev-mail.log`.
 
 Tests: `.venv\Scripts\python -m pip install -r requirements-dev.txt`, then `.venv\Scripts\python -m pytest`.
 
