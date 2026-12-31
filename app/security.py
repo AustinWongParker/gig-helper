@@ -59,7 +59,7 @@ def check_request():
 
 CSP = "; ".join([
     "default-src 'self'", "script-src 'self'", "style-src 'self' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com", "img-src 'self' data:", "connect-src 'self'",
+    "font-src https://fonts.gstatic.com", "img-src 'self' data: https://i.ytimg.com", "connect-src 'self'",
     "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
     "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'",
 ])

@@ -69,10 +69,41 @@ const sure = (title, text, label, fn) => { onSave = fn; show(title, `<p class="m
 // A YouTube or Vimeo link plays on the site; anything else opens its own page
 const embed = u => { let m; if (m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])/)) return `https://www.youtube-nocookie.com/embed/${m[1]}`; if (m = u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d{6,12})(?!\d)/)) return `https://player.vimeo.com/video/${m[1]}`; return ''; };
 // Sample videos, shown until an ensemble or artist has its own: Brenda Rengel, from brendarengel.com
-const SAMPLES = [['La Reina y el Rey', 'Rh1uABZmFA4'], ['Noche', 'lU8s6U_u61k'], ['El Nené Chimbanglero', 'dA0T1hNIHPU'], ['Infancia', 'Um0dVYv2dbM']].map(([t, id]) => ({ title: `Brenda Rengel: ${t}`, url: `https://www.youtube.com/watch?v=${id}` }));
+// Videos of our musicians for the ensembles without one of their own, each a different one: the closest line-up we have.
+const sample = (title, id) => ({ title, url: `https://www.youtube.com/watch?v=${id}` });
+const SAMPLE = {
+  quartet: sample('Rubén Rengel and Ensemble Connect: Schubert, Quartettsatz', 'FtVDBw81lgI'), trio: sample('Rubén Rengel and Ensemble Connect: Clara Schumann, Piano Trio', 'H_Pc04tZzmg'),
+  duo: sample('Rubén Rengel and Xavier Foley: Double Concerto', 'gZpV-wh2qCM'), jazz: sample('Brenda Rengel: Infancia', 'Um0dVYv2dbM'),
+  spanish: sample('Brenda Rengel and Aquiles Báez: Tango Daniela', 'onvufzol1bs'), harp: sample('Brenda Rengel: Liebesleid', 'fUTbTaxSTII'),
+};
+const SPARE = [sample('Brenda Rengel: Fuga con Pajarillo', 'Tt9aNbHEHvw'), sample('Brenda Rengel and C4 Trío: Paraguachoa', 'XL00f16fs_M'), sample('Brenda Rengel and Aquiles Báez: Adiós Nonino', 'xm12zUptV9k'), sample('Brenda Rengel: A Cuerpo Cobarde', 'HiB-pggGex8')];
+const ownVideo = x => x.videos.find(v => embed(v.url));
+function videoOf(x) {
+  const first = ownVideo(x) || SAMPLE[x.id]; if (first) return first;
+  const rest = (S.ensembles.includes(x) ? S.ensembles : S.artists).filter(e => !ownVideo(e) && !SAMPLE[e.id]);
+  return SPARE[Math.max(0, rest.indexOf(x)) % SPARE.length];
+}
+// A frame of the video over the drawing, which stays visible where there is none (Vimeo)
+const still = v => { const id = embed(v.url).match(/youtube-nocookie\.com\/embed\/(.+)$/)?.[1]; return id ? `<img class="still" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy">` : ''; };
 function clip(x) {
-  const own = x.videos.find(v => embed(v.url)), v = own || SAMPLES[Math.max(0, (S.ensembles.includes(x) ? S.ensembles : S.artists).indexOf(x)) % SAMPLES.length];
-  return `<div class="pic">${scene(artOf(x))}<button class="play" data-act="video" data-url="${esc(v.url)}" data-title="${esc(v.title)}" ${own ? '' : 'data-sample="1"'} aria-label="${own ? esc(v.title) : `Play sample video: ${esc(v.title)}`}"><i></i><span>${own ? 'Video' : 'Sample video'}</span></button></div>`;
+  const own = ownVideo(x), v = videoOf(x);
+  return `<div class="pic" data-preview="${esc(embed(v.url))}">${scene(artOf(x))}${still(v)}<button class="play" data-act="video" data-url="${esc(v.url)}" data-title="${esc(v.title)}" ${own ? '' : 'data-sample="1"'} aria-label="${own ? esc(v.title) : `Play sample video: ${esc(v.title)}`}"><i></i><span>${own ? 'Video' : 'Sample video'}</span></button></div>`;
+}
+// On the website the pictures in view play their video without sound, behind the play button. Not for people who asked for less motion or data.
+const previews = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  const now = target.querySelector('.preview');
+  if (!isIntersecting) return now?.remove();
+  if (now) return;
+  const f = document.createElement('iframe'), src = target.dataset.preview, id = src.split('/').pop();
+  f.className = 'preview'; f.allow = 'autoplay'; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
+  f.src = src.includes('vimeo') ? `${src}?background=1&muted=1` : `${src}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&start=12&loop=1&playlist=${id}`;
+  f.onload = () => setTimeout(() => f.classList.add('on'), 1800); // by then YouTube's own title has gone
+  target.querySelector('.play').before(f);
+}), { threshold: .6 });
+function startPreviews() {
+  previews.disconnect();
+  if (navAt === null || matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData) return;
+  app.querySelectorAll('[data-preview]').forEach(p => previews.observe(p));
 }
 const artOf = x => Object.hasOwn(casts, x.art) ? x.art : 'quartet';
 const videoLinks = (x, list) => x.videos.map((v, i) => `<li><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer" data-typed>${esc(v.title)}</a>${list ? `<button class="txt" data-act="delvid" data-list="${list}" data-id="${esc(x.id)}" data-i="${i}">Remove</button>` : ''}</li>`).join('');
@@ -167,7 +198,7 @@ const client = {
     <section class="band"><h2>Ensembles</h2>${gallery()}</section>${s ? `<section class="band rose"><h2>Follow along</h2>${s}</section>` : ''}`; },
   ensembles: () => siteHead('ensembles') + `<section class="band"><h1>Ensembles</h1><p>Press play to see and hear each group. Open one for its options.</p>${gallery()}</section>`,
   ensemble: id => { const e = by('ensembles', id); if (!e) return client.ensembles(); return siteHead('ensembles') + `<section class="band"><div class="two"><div>${clip(e)}<ul class="list mt1">${videoLinks(e)}</ul></div><div><h1>${esc(e.name)}</h1><p><b>${esc(e.line)}</b></p><p>${esc(e.about)}</p>${e.options.length ? `<h3>Options</h3><ul class="list">${e.options.map(o => `<li>${esc(o[0])}</li>`).join('')}</ul>` : ''}<p class="mt2"><button class="go" data-act="ask" data-id="${esc(e.id)}">Request a quote</button></p></div></div></section>
-    <section class="band rose"><h2>Other ensembles</h2><div class="gal">${S.ensembles.filter(x => x.id !== id).slice(0, 3).map(x => `<article><a class="pic block" href="#ensemble-${esc(x.id)}" aria-label="${esc(x.name)}">${scene(artOf(x))}</a><h3>${esc(x.name)}</h3></article>`).join('')}</div></section>`; },
+    <section class="band rose"><h2>Other ensembles</h2><div class="gal">${S.ensembles.filter(x => x.id !== id).slice(0, 3).map(x => `<article><a class="pic block" href="#ensemble-${esc(x.id)}" aria-label="${esc(x.name)}">${scene(artOf(x))}${still(videoOf(x))}</a><h3>${esc(x.name)}</h3></article>`).join('')}</div></section>`; },
   quote: () => { const v = { hours: 2, ens: S.ensembles[0]?.id, type: TYPES[0], ...DR.ask }; return siteHead('quote') + `<section class="band"><div class="two"><div><h1>Request a quote</h1><form id="ask" data-draft class="grid">${fields([
     { k: 'name', l: 'Your name', req: 1, max: 80, auto: 'name' }, { k: 'email', l: 'Email', type: 'email', req: 1, auto: 'email' }, { k: 'phone', l: 'Phone', type: 'tel', max: 40, auto: 'tel' }, { k: 'type', l: 'Type of event', type: 'select', opts: TYPES },
     { k: 'date', l: 'Event date', type: 'date', w: 'w2', req: 1 }, { k: 'start', l: 'Start time', type: 'time', w: 'w2 h' }, { k: 'hours', l: 'Hours of music', type: 'number', w: 'w2 h', min: 1, max: 12, step: .5 },
@@ -176,7 +207,7 @@ const client = {
   thanks: () => siteHead('quote') + `<section class="band rose tall"><h1>Thank you, your request is in</h1><p>We will reply with a quote by email.</p></section>`,
   musicians: id => chooser(id),
   contact: () => siteHead('contact') + `<section class="band"><div class="two"><div><h1>Contact</h1><p class="big">${[S.settings.phone, S.settings.email].filter(Boolean).map(esc).join('<br>')}</p><p>If you already have a date in mind, a quote request gets you a price faster.</p><a class="btn" href="#quote">Request a quote</a></div><form id="msg" data-draft class="grid">${fields([{ k: 'name', l: 'Your name', req: 1, max: 80, auto: 'name' }, { k: 'email', l: 'Email', type: 'email', req: 1, auto: 'email' }, { k: 'text', l: 'Message', type: 'area', w: 'w6', req: 1, max: 3000, rows: 6 }], 'msg', DR.msg || {})}${trap}<div class="w6"><button class="go">Send message</button></div></form></div></section>`,
-  privacy: () => siteHead('') + `<section class="band"><div class="narrow"><h1>Privacy</h1><h3>What we keep</h3><p>The name, contact details and event details you send us, and the music you choose. We keep them to answer you, plan your event and keep our accounts.</p><h3>Who sees it</h3><p>We do. The musicians playing at your event see the event details, but not your contact details or the price. Our website host and our email service process the data for us. We don’t sell it or use it for advertising.</p><h3>Cookies</h3><p>Only three, all needed to make the site work: one keeps you signed in, one remembers a browser you have signed in with, and one protects forms. There is no tracking. Fonts load from Google, and videos load from YouTube or Vimeo only when you press play.</p><h3>Your choices</h3><p>Ask us at any time to see, correct or delete your details.</p><p><a href="#contact">Contact</a></p></div></section>`,
+  privacy: () => siteHead('') + `<section class="band"><div class="narrow"><h1>Privacy</h1><h3>What we keep</h3><p>The name, contact details and event details you send us, and the music you choose. We keep them to answer you, plan your event and keep our accounts.</p><h3>Who sees it</h3><p>We do. The musicians playing at your event see the event details, but not your contact details or the price. Our website host and our email service process the data for us. We don’t sell it or use it for advertising.</p><h3>Cookies</h3><p>Only three, all needed to make the site work: one keeps you signed in, one remembers a browser you have signed in with, and one protects forms. There is no tracking. Fonts load from Google, and videos and their moving previews load from YouTube or Vimeo on the pages that show them.</p><h3>Your choices</h3><p>Ask us at any time to see, correct or delete your details.</p><p><a href="#contact">Contact</a></p></div></section>`,
   'sign-in': () => S.me.email && !S.me.demo ? `${siteHead('')}<section class="band tall"><h1>You are signed in</h1><p>${esc(S.me.email)}</p><button data-act="signout" data-all="1">Sign out on every device</button></section>` : signIn(),
   'my-event': () => {
     if (!S.me.client) return S.me.email && S.me.demo?.role !== 'visitor' ? siteHead('my-event') + '<section class="band tall"><h1>My event</h1><p class="empty">There is no event under this email address.</p></section>' : signIn('Sign in with the email address you gave us to see your quote, accept it and choose your music.');
@@ -304,7 +335,7 @@ function render() {
   }
   if (navAt === 'musicians' && h.startsWith('musicians') ) setTitle(pickTitle());
   if (m && S.me[m[1]]) navAt = null;
-  bar(); app.innerHTML = html; fillNews();
+  bar(); app.innerHTML = html; fillNews(); startPreviews();
   if (last !== h) { if (last !== undefined) scrollTo(0, 0); last = h; $('.side [aria-current], .site nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 }
 const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };

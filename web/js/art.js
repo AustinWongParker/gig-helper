@@ -153,7 +153,7 @@ const winding = () => {
   const side = (l, k) => l.map(d => `${(mid(d) + k * half(d)).toFixed(1)},${560 + d}`).join(' ');
   return `<polygon points="${side(t, -1)} ${side([...t].reverse(), 1)}" fill="#8f4a5f"/>${[-1, 1].map(k => `<polyline points="${side(t, k)}" fill="none" stroke="#c98f9d" stroke-width="5" opacity=".55"/>`).join('')}`;
 };
-// The villa, about 640 wide and standing on y = 560: a round tower, a columned entrance with arched double doors in the middle (x = 320),
+// The villa, about 640 wide and standing on y = 560: a columned veranda and a wing with a balcony, a columned entrance with arched double doors in the middle (x = 320),
 // a steep-roofed wing, and an arcade with a roof terrace.
 const villa = () => {
   const wall = '#5a2348', dark = '#3b1230', trim = '#c98f9d', cream = '#f3cfc0', light = '#ffe0ae', wood = '#9a4a22', edge = '#4a1a10';
@@ -164,17 +164,16 @@ const villa = () => {
   const column = x => rect(x, 222, 17, 322, 'url(#pillar)') + rect(x - 4, 214, 25, 9, cream) + rect(x - 4, 540, 25, 10, cream);
   const leaf = x => `<path d="M${x},444 h46 v42 h-46Z M${x},498 h46 v42 h-46Z" fill="#7a3519" stroke="${edge}" stroke-width="3"/>`;
   const lamp = `<circle cx="222" cy="430" r="26" fill="#ffd9a0" opacity=".22"/><path d="M215,419 h14 l-3,23 h-8Z" fill="#ffe9c4"/><path d="M212,419 L222,406 L232,419Z" fill="${dark}"/>`;
-  const ivy = [[146, 556], [152, 536], [144, 516], [150, 494], [145, 472], [151, 450], [146, 428], [156, 414], [168, 408], [147, 404], [180, 412], [150, 384]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${10 - i % 3}" ry="${12 - i % 4}" fill="${i % 2 ? '#33513f' : '#27402f'}"/>`).join('');
-  return `<defs><linearGradient id="pillar"><stop offset="0" stop-color="#f7dccf"/><stop offset=".6" stop-color="#d9a7a4"/><stop offset="1" stop-color="#a86f80"/></linearGradient>
-    <linearGradient id="tower"><stop offset="0" stop-color="#4a1a3c"/><stop offset=".35" stop-color="#7d3a62"/><stop offset="1" stop-color="#431536"/></linearGradient>
-    <linearGradient id="spire"><stop offset="0" stop-color="#2c0c25"/><stop offset=".38" stop-color="#5b2249"/><stop offset="1" stop-color="#270a20"/></linearGradient></defs>
+  const ivy = [[184, 556], [178, 538], [186, 520], [180, 500], [186, 480], [181, 460], [186, 440], [179, 422], [186, 404], [182, 386]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${10 - i % 3}" ry="${12 - i % 4}" fill="${i % 2 ? '#33513f' : '#27402f'}"/>`).join('');
+  return `<defs><linearGradient id="pillar"><stop offset="0" stop-color="#f7dccf"/><stop offset=".6" stop-color="#d9a7a4"/><stop offset="1" stop-color="#a86f80"/></linearGradient></defs>
     ${winding()}
-    ${rect(138, 306, 60, 254, wall)}<path d="M136,308 L160,252 H200 V308Z" fill="${dark}"/>${pane(156, 338, 28, 56)}${pane(156, 446, 28, 86, cheers(167, 532))}
-    ${rect(26, 176, 118, 384, 'url(#tower)')}<path d="M10,178 Q85,196 160,178 L85,8Z" fill="url(#spire)"/><path d="M85,10 V-22" stroke="${cream}" stroke-width="3.5"/><path d="M86,-21 L112,-13 L86,-5Z" fill="#c0304f"/><circle cx="85" cy="-24" r="4" fill="${light}"/>
-    <path d="M18,176 Q85,196 152,176 V186 Q85,206 18,186Z" fill="${trim}"/>${[[44, 218], [76, 222], [108, 218]].map(([x, y]) => arch(x - 3, y - 4, 24, 46, trim) + arch(x, y, 18, 42, light)).join('')}
-    <path d="M24,282 Q85,298 146,282 V290 Q85,306 24,290Z" fill="${trim}"/>${pane(52, 316, 66, 88, clink(68, 404) + clink(102, 404, -1))}
-    <path d="M22,408 Q85,424 148,408 V416 Q85,432 22,416Z" fill="${cream}"/>${[...Array(11)].map((_, i) => rect(29 + i * 11, 392 + 7 * Math.sin((i + .5) / 11 * Math.PI), 3, 18, cream)).join('')}<path d="M22,388 Q85,404 148,388 V392 Q85,408 22,392Z" fill="${cream}"/>
-    ${pane(66, 450, 38, 82)}<path d="M26,550 Q85,562 144,550 V560 H26Z" fill="#7f3a63"/>${ivy}
+    ${rect(120, 196, 20, 44, dark)}${rect(116, 190, 28, 8, trim)}${rect(92, 282, 104, 278, wall)}<path d="M80,284 L112,226 H200 V284Z" fill="${dark}"/>${rect(82, 280, 116, 9, trim)}
+    ${pane(108, 312, 64, 80, clink(123, 392) + clink(157, 392, -1))}${rail(100, 378, 80)}${rect(92, 414, 104, 6, trim)}${pane(136, 446, 34, 86, chat(150, 532))}
+    ${rect(-10, 456, 104, 104, '#4c1b3d')}${arch(8, 478, 30, 82, cream)}${arch(11, 481, 24, 79, light)}${arch(50, 478, 30, 82, cream)}${arch(53, 481, 24, 79, light)}
+    <g fill="#43163c" opacity=".85">${clink(24, 560)}${cheers(66, 560, -1)}</g><path d="M34,532 H56 M45,532 V558 M38,559 H52" stroke="${cream}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-26,458 L-6,420 H94 V458Z" fill="${dark}"/><path d="M-14,436 H94 M-20,447 H94" stroke="#5b2249" stroke-width="2"/>${rect(-28, 456, 122, 8, cream)}
+    ${[-20, 38, 82].map(x => rect(x, 464, 9, 90, 'url(#pillar)') + rect(x - 3, 464, 15, 5, cream) + rect(x - 3, 550, 15, 6, cream)).join('')}
+    ${[14, 65].map(x => `<path d="M${x},464 V472" stroke="${cream}" stroke-width="1.5"/><circle cx="${x}" cy="477" r="10" fill="#ffd9a0" opacity=".28"/><circle cx="${x}" cy="477" r="4.6" fill="#ffe9c4"/>`).join('')}${rect(-28, 555, 124, 8, trim)}${ivy}
     ${rect(530, 432, 124, 128, '#4c1b3d')}${[540, 578, 616].map(x => arch(x - 3, 464, 34, 96, cream) + arch(x, 468, 28, 92, light)).join('')}<g fill="#43163c" opacity=".72">${chat(588, 560) + chat(633, 560, -1)}</g>
     <path d="M540,404 V336 M644,404 V336" stroke="${trim}" stroke-width="5"/><path d="M530,336 H654 M534,328 H650" stroke="${trim}" stroke-width="4"/><path d="M540,338 Q592,366 644,338" fill="none" stroke="${dark}" stroke-width="1.5"/>${[[553, 345], [572, 350], [592, 352], [612, 350], [631, 345]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#ffd9a0" opacity=".3"/><circle cx="${x}" cy="${y}" r="3.2" fill="#ffe9c4"/>`).join('')}
     <g fill="#43163c">${cheers(562, 416) + clink(592, 416) + clink(626, 416, -1)}</g>${rail(526, 404, 132)}${rect(526, 426, 132, 9, trim)}

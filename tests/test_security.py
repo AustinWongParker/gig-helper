@@ -143,6 +143,7 @@ def test_headers(visitor):
     r = visitor.c.get("/", base_url=HOST)
     csp = r.headers["Content-Security-Policy"]
     assert "unsafe" not in csp and "frame-ancestors 'none'" in csp
+    assert "img-src 'self' data: https://i.ytimg.com;" in csp  # our own pictures and YouTube's video stills, nothing else
     assert r.headers["X-Frame-Options"] == "DENY" and r.headers["X-Content-Type-Options"] == "nosniff"
     assert visitor.get("/state").headers["Cache-Control"] == "no-store"
     html = r.get_data(as_text=True)

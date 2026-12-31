@@ -63,6 +63,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
 .pic{position:relative;aspect-ratio:8/5;overflow:hidden;background:var(--plum)}
 .gal h3{margin:14px 0 2px}.gal h3 a{color:inherit;text-decoration:none}.gal h3 a:hover{text-decoration:underline}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.13)}/* the video is a little larger than its frame, so the black bars and YouTube's labels fall outside */
+.preview{position:absolute;left:50%;top:50%;width:136%;aspect-ratio:16/9;transform:translate(-50%,-50%);border:0;opacity:0;pointer-events:none;transition:opacity .6s}.preview.on{opacity:1}
 .play{position:absolute;inset:0;width:100%;border:0;padding:12px;align-items:flex-end;justify-content:flex-start;background:none;border-radius:0}
 .play:hover{background:#24101f33}
 .play i{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #24101f55}
