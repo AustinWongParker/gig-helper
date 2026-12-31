@@ -1,4 +1,4 @@
-:root{--gap:max(16px,6vw,(100vw - 1140px)/2);--ink:#24101f;--soft:#6b5464;--plum:#33102a;--rose:#f6dfda;--line:#e6d3d0;--red:#b0153f;--bg:#fff;--ok:#1d6b52;--disp:"Josefin Sans","Gill Sans",Futura,sans-serif}
+:root{--edge:max(5vw,16px);--gap:max(16px,6vw,(100vw - 1140px)/2);--ink:#24101f;--soft:#6b5464;--plum:#33102a;--rose:#f6dfda;--line:#e6d3d0;--red:#b0153f;--bg:#fff;--ok:#1d6b52;--disp:"Josefin Sans","Gill Sans",Futura,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,"Segoe UI",sans-serif;overflow-x:clip}
@@ -32,7 +32,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 /* Client site */
 .brand{font:300 28px/1 var(--disp);letter-spacing:.06em;white-space:nowrap;text-decoration:none;color:inherit;padding-top:6px}
-.site{display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:center;padding:12px max(5vw,16px) 4px;position:sticky;top:0;z-index:5;background:#4b1a48;color:#fff}.site :focus-visible{outline-color:#fff}
+.site{display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:center;padding:12px var(--edge) 4px;position:sticky;top:0;z-index:5;background:#4b1a48;color:#fff}.site :focus-visible{outline-color:#fff}
 .right{display:flex;gap:12px;align-items:center;grid-column:-2}.desked .site{padding:12px 22px}
 .site .brand{justify-self:start;display:flex;align-items:center;gap:10px;padding:0}.site .brand img{margin-block:-6px 0}
 .site nav:empty{display:none}/* The menu sits in the middle: on its own line, or between the name and the buttons when there is room */
@@ -40,8 +40,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .site nav a{color:inherit;text-decoration:none;padding:11px 0;border-bottom:2px solid transparent;font-weight:600;font-size:15px}
 .site nav a:hover,.site nav a[aria-current]{border-color:currentColor}
 .hero{position:relative;background:var(--plum);color:#fff;height:calc(100vh - var(--bars,72px));height:calc(100svh - var(--bars,72px));min-height:560px;display:flex;align-items:center;overflow:hidden}
-.hero>.scene{position:absolute;inset:0}.hero>.front{inset:auto 0 0 auto;width:auto;height:min(96%,1100px);max-width:46vw;aspect-ratio:630/804}
-.hero div{position:relative;margin-left:max(16px,8vw);padding:70px 16px 0 0;max-width:600px}
+.hero>.scene{position:absolute;inset:0}/* The text and the instruments keep to the menu bar's left and right edges */
+.hero>.front{inset:auto var(--edge) 0 auto;width:auto;height:min(96%,1100px);max-width:46vw;aspect-ratio:630/804}
+.hero div{position:relative;margin-left:var(--edge);padding:70px 16px 0 0;max-width:600px}
 /* The house and sky stay still while the text and the instruments scroll away. The clip keeps them inside the picture. */
 @media(prefers-reduced-motion:no-preference){.hero{clip-path:inset(0)}.hero>.scene:not(.front){position:fixed;inset:auto 0 0;height:calc(100vh - var(--topbar,72px));height:calc(100svh - var(--topbar,72px))}}
 .hero h1{font-weight:300;font-size:clamp(38px,5.4vw,66px);line-height:1.04}
@@ -160,7 +161,7 @@ dialog .in{padding:26px}dialog.film{width:min(900px,calc(100vw - 24px));backgrou
 .social{grid-template-columns:repeat(2,minmax(0,1fr))}.social a{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
 .hero{min-height:890px}
-#langbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg a,.seg button{padding:10px 7px;font-size:13px}.site{gap:8px;padding-inline:12px}.desked .site{padding-inline:12px}.right{gap:8px}.brand{font-size:18px}.site .brand{gap:6px}.site .brand img{width:19px;height:32px}.pill{padding:10px 12px;font-size:14px}.many .pill{padding-inline:11px;font-size:13px}#langbtn{padding:8px;gap:6px}#bar{gap:8px}.many .right{display:contents}.many #langpick{grid-area:1/2}.many #bar{grid-area:2/1/3/-1}.many .site nav{grid-row:3}#demobar{padding-inline:10px}
+#langbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.seg a,.seg button{padding:10px 7px;font-size:13px}:root{--edge:12px}.site{gap:8px}.desked .site{padding-inline:12px}.right{gap:8px}.brand{font-size:18px}.site .brand{gap:6px}.site .brand img{width:19px;height:32px}.pill{padding:10px 12px;font-size:14px}.many .pill{padding-inline:11px;font-size:13px}#langbtn{padding:8px;gap:6px}#bar{gap:8px}.many .right{display:contents}.many #langpick{grid-area:1/2}.many #bar{grid-area:2/1/3/-1}.many .site nav{grid-row:3}#demobar{padding-inline:10px}
 .gal,.two,.who-is .two,.split,.next,.sums{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .wide{grid-column:span 2}.next .pic{min-height:200px}
 .grid>.w2,.grid>*{grid-column:span 6}.grid>.h{grid-column:span 3}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 4px}.quote form{padding:16px}
 .month>*{min-height:56px;padding:4px}.month a{font-size:0;height:9px;padding:0}.sums div{padding:12px 18px}
