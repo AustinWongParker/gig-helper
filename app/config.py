@@ -4,7 +4,7 @@
     GIGHELPER_DATA_DIR  folder for .env, the local database and the dev mail log (default <repo>/data)
     SECRET_KEY          signs CSRF tokens and hashes codes. Made once into data/.env outside production.
     DATABASE_URL        Postgres on Render. Without it: SQLite in the data folder
-    ADMIN_EMAILS        who the administrators are: email addresses separated by commas
+    ADMIN_EMAILS        who the administrators are: email addresses separated by commas (test copies: admin@test.example)
     RESEND_API_KEY      sends email. Without it (dev/uat): emails go to <data>/dev-mail.log
     MAIL_FROM           sender, e.g. "gig-helper.com <hello@gig-helper.com>"
     DEMO_BUTTON         on (default) | off: the administrator's Demo/Test button
@@ -71,6 +71,8 @@ def load(overrides: dict | None = None) -> dict:
 
     secret = overrides.get("SECRET_KEY") or _secret_key(env, folder)
     admins = overrides.get("ADMIN_EMAILS", emails(_env("ADMIN_EMAILS")))
+    if not admins and env != "production":
+        admins = frozenset(["admin@test.example"])  # so a fresh test copy works without any settings
     resend_key, mail_from = _env("RESEND_API_KEY"), _env("MAIL_FROM")
     hosts = LOCAL_HOSTS
     if env == "production":

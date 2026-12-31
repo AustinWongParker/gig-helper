@@ -1,15 +1,29 @@
-# Runs every test on the same kind of database as the live site (Postgres).
+# Tests, and with "release" ticked also the release: UAT goes to main, and Render puts main online once these checks pass.
+# Releases are started by the team leader after the user approves that exact version (see CLAUDE.md, Releasing).
 name: Tests
+run-name: ${{ inputs.release && 'Release to the live site' || 'Tests' }}
 on:
   push:
     branches: [main, UAT]
-  pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Release UAT to the live site
+        type: boolean
+        default: false
+      commit:
+        description: The approved version (full commit id)
+        type: string
+        default: ""
 permissions:
   contents: read
+concurrency:
+  group: ${{ inputs.release && 'release' || github.run_id }}
+  cancel-in-progress: false
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:17
@@ -27,3 +41,23 @@ jobs:
       - run: python -m pytest
         env:
           TEST_DATABASE_URL: postgresql+psycopg://postgres:test@localhost:5432/postgres
+  release:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only the approved version, only from UAT
+        env:
+          APPROVED: ${{ inputs.commit }}
+        run: |
+          [ "$GITHUB_REF" = refs/heads/UAT ] || { echo "Releases only come from UAT."; exit 1; }
+          [ "$APPROVED" = "$GITHUB_SHA" ] || { echo "UAT is at $GITHUB_SHA, not at the approved version."; exit 1; }
+          git merge-base --is-ancestor origin/main "$GITHUB_SHA" || { echo "main has changes that UAT doesn't."; exit 1; }
+      - name: Move main to this version
+        run: git push origin "$GITHUB_SHA:refs/heads/main"

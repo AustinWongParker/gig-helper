@@ -7,6 +7,7 @@ services:
     runtime: python
     plan: free
     branch: main
+    autoDeployTrigger: checksPass # goes online only after the GitHub tests of that version pass
     buildCommand: pip install -r requirements.txt
     # Every deploy updates the database first. `setup` adds the starter content only when the site is brand new.
     startCommand: flask --app wsgi db upgrade && flask --app wsgi setup && gunicorn wsgi:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT

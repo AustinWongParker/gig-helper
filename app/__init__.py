@@ -5,7 +5,7 @@ from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import api, auth, config, content, pages, security, tasks
+from . import api, auth, banner, config, content, pages, security, tasks
 from .extensions import limiter, migrate
 from .models import db
 from .store import Store
@@ -35,6 +35,7 @@ def setup_content() -> None:
 def create_app(overrides: dict | None = None) -> Flask:
     app = Flask(__name__, static_folder=None)
     app.config.update(config.load(overrides))
+    app.config["BANNER"] = banner.banner_text(app.config["GIGHELPER_ENV"])
     app.config["DATA_DIR"].mkdir(parents=True, exist_ok=True)
 
     if app.config["GIGHELPER_ENV"] == "production":

@@ -176,7 +176,7 @@ def test_render_never_runs_in_test_mode(monkeypatch, tmp_path):
 def test_production_settings(monkeypatch, tmp_path):
     monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "gig-helper.onrender.com")
     c = prod(monkeypatch, tmp_path)
-    assert c["COOKIE_SECURE"] and c["MAIL_BACKEND"] == "none" and "localhost" not in c["ALLOWED_HOSTS"]
+    assert c["COOKIE_SECURE"] and c["MAIL_BACKEND"] == "none" and c["ADMIN_EMAILS"] == {ADMIN} and "localhost" not in c["ALLOWED_HOSTS"]
     assert c["SQLALCHEMY_DATABASE_URI"].startswith("postgresql+psycopg://")
 
 
@@ -265,5 +265,18 @@ def test_s4_removing_something_missing_says_so(admin):
     assert admin.send("DELETE", "/admin/client/a%00b").status_code == 404
 
 
-def test_s5_server_does_not_name_its_environment(visitor):
-    assert visitor.get("/meta").json == {"ok": True} and "env" not in visitor.state()
+def test_s5_live_server_shows_no_environment_or_banner(app, visitor, monkeypatch):
+    from app.banner import banner_text
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "abcdef0123456789")
+    assert visitor.get("/meta").json == {"ok": True, "version": "abcdef0"} and "env" not in visitor.state()
+    assert banner_text("production") is None and banner_text("uat").startswith("UAT")
+    app.config["BANNER"] = None
+    assert "banner" not in visitor.state()
+
+
+def test_code_is_shown_only_on_test_copies(app, visitor, monkeypatch):
+    assert "testCode" not in visitor.post("/auth/start", {"email": ADMIN}).json
+    for backend, shown in (("log", True), ("resend", False), ("none", False)):
+        app.config["MAIL_BACKEND"] = backend
+        monkeypatch.setattr(mail, "send_later", lambda *a: None)
+        assert ("testCode" in visitor.post("/auth/start", {"email": ADMIN}).json) is shown

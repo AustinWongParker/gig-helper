@@ -28,6 +28,8 @@ def build() -> dict:
                       | {"options": [[o[0]] for o in e["options"]]} for e in ensembles],
         "bookings": [], "clients": [], "artists": [], "repertoire": [], "messages": [],
     }
+    if current_app.config["BANNER"]:
+        out["banner"] = current_app.config["BANNER"]
     if w.demo_role:
         out["me"]["demo"] = {
             "role": w.demo_role, "as": w.demo_as,

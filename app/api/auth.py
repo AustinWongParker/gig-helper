@@ -127,6 +127,8 @@ def start():
         lang = body().get("lang")
         subject, text = letters.CODE[lang if lang in LANGS else "en"]
         mail.send_later(email, subject.replace("{code}", code), text.replace("{code}", code))
+    if current_app.config["MAIL_BACKEND"] == "log" and send:  # test copies only: nobody gets the email, so show the code
+        return jsonify(ok=True, message=SENT, testCode=code)
     return jsonify(ok=True, message=SENT)
 
 
