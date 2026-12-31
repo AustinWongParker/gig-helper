@@ -17,6 +17,7 @@ step), Postgres on Render, SQLite locally. Sibling of moodbee and wowconsumes; s
 - `app/api/state.py` lists the fields each role gets. A new field is private until added there. Musicians never get prices or client contacts.
 - Check input with `app/clean.py`. Money and prices are worked out on the server. Only the administrator records payments.
 - In `web/js/app.js` every value goes through `esc()`. No inline `style=`, `<script>` or `on...=`: the Content-Security-Policy blocks them.
+- Every change visitors can see gets a line in `web/js/news.js` (the footer's "What's new"), in plain words and all three languages.
 - New visible text needs a row `[English, Spanish, French]` in `web/js/i18n.js`. Text people typed gets `data-typed`.
 - Bows are drawn beside the instruments, never across the strings. Purple evening theme.
 - Database change: `.venv\Scripts\flask --app wsgi db migrate -m "..."`, read the file, commit it.

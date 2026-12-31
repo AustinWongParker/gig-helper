@@ -90,7 +90,11 @@ function bar() {
 
 // ---------- Public website ----------
 const siteHead = cur => { navAt = cur; return ''; }; // each website page says which menu entry it belongs to
-const siteFoot = () => `<footer><div class="row between"><a class="brand" href="#home">${BRAND}</a><span>${esc(S.settings.phone)}</span><span>${esc(S.settings.email)}</span><a href="#privacy">Privacy</a></div></footer>`;
+// The "What's new" panel in the footer: a list from news.js. It stays open while the visitor moves between pages.
+let newsOpen = false;
+const news = () => `<details class="news" ${newsOpen ? 'open' : ''}><summary>What’s new<svg class="arrow" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div>${NEWS.map(n => `<h3>${fdate(n.date, { month: 'long', day: 'numeric', year: 'numeric' })}</h3><ul>${n.items.map(i => `<li>${esc(i[0])}</li>`).join('')}</ul>`).join('')}</div></details>`;
+document.addEventListener('toggle', e => { if (e.target.matches?.('.news') && e.target.isConnected) newsOpen = e.target.open; }, true);
+const siteFoot = () => `<footer><div class="row between"><a class="brand" href="#home">${BRAND}</a><span>${esc(S.settings.phone)}</span><span>${esc(S.settings.email)}</span><a href="#privacy">Privacy</a></div>${news()}</footer>`;
 const gallery = () => `<div class="gal">${S.ensembles.map(e => `<article>${clip(e)}<h3><a href="#ensemble-${esc(e.id)}">${esc(e.name)}</a></h3><span class="dim">${esc(e.line)}</span></article>`).join('')}</div>`;
 const NETS = [['instagram', 'Instagram', 'Rehearsals and event photos'], ['youtube', 'YouTube', 'Full performance videos'], ['facebook', 'Facebook', 'News and reviews'], ['tiktok', 'TikTok', 'Short clips']];
 const social = () => { const l = NETS.filter(([k]) => safeUrl(S.settings[k])); return l.length ? `<ul class="social">${l.map(([k, n, t]) => `<li><a href="${esc(safeUrl(S.settings[k]))}" target="_blank" rel="noopener noreferrer">${netIcon(k)}<span><b>${n}</b><small>${t}</small></span></a></li>`).join('')}</ul>` : ''; };

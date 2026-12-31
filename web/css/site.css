@@ -61,6 +61,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .social a{display:flex;gap:14px;align-items:center;height:100%;background:#fff;color:var(--ink);padding:20px;text-decoration:none}.social a:hover b{text-decoration:underline}.net{flex:none;color:var(--plum)}.social b{font:400 23px var(--disp);display:block}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 footer{background:var(--ink);color:#f3dcd8;padding:34px max(5vw,16px)}footer a{color:#fff}
+.news{margin-top:22px;border-top:1px solid #6d4a62}.news summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:700;cursor:pointer;list-style:none}.news summary::-webkit-details-marker{display:none}
+.news[open] .arrow{transform:rotate(180deg)}.news>div{max-height:340px;overflow-y:auto;max-width:720px;padding:4px 12px 4px 0}.news h3{margin:14px 0 6px;font-size:18px}.news ul{margin:0;padding-left:20px;list-style:disc}.news li{margin:6px 0}
 .big{font:300 clamp(24px,3.4vw,40px)/1.25 var(--disp);overflow-wrap:anywhere}
 
 /* Forms */
@@ -130,7 +132,7 @@ dialog .in{padding:26px}dialog.film{width:min(900px,calc(100vw - 24px));backgrou
 
 @media(min-width:1241px){body:not(.desked,.many) .site:not(:lang(fr)){grid-template-columns:1fr auto 1fr;padding-bottom:12px} body:not(.desked,.many) .site:not(:lang(fr)) nav{grid-area:1/2}body:not(.desked,.many) .site:not(:lang(fr)) .right{justify-self:end}}
 @media(min-width:1501px){body:not(.desked) .site{grid-template-columns:1fr auto 1fr;padding-bottom:12px}body:not(.desked) .site nav{grid-area:1/2}body:not(.desked) .site .right{justify-self:end}}
-@media(min-width:1001px) and (max-width:1240px){.hero p{max-width:30ch}}
+@media(min-width:1001px) and (max-width:1240px){.hero p:not(.row){max-width:30ch}}
 @media(max-width:1000px){
 .hero{align-items:flex-start;height:800px;background:#4b1a48}.hero>.scene{top:auto;height:440px}.hero>.front{height:430px}.hero div{padding-top:40px}
 .desk{display:block;background:none}.side{padding:0;top:0}.desked .site{position:static}.side nav{display:flex;overflow-x:auto}.side nav a{flex:none;gap:8px;padding:14px 16px}
