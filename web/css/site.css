@@ -41,7 +41,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .site nav a:hover,.site nav a[aria-current]{border-color:currentColor}
 .hero{position:relative;background:var(--plum);color:#fff;height:calc(100vh - var(--bars,72px));height:calc(100svh - var(--bars,72px));min-height:560px;display:flex;align-items:center;overflow:hidden}
 .hero>.scene{position:absolute;inset:0}.hero>.front{inset:auto 0 0 auto;width:auto;height:min(96%,1100px);max-width:46vw;aspect-ratio:630/804}
-.hero div{position:relative;margin-left:var(--gap);padding:70px 16px 0 0;max-width:600px}
+.hero div{position:relative;margin-left:max(16px,8vw);padding:70px 16px 0 0;max-width:600px}
 /* The house and sky stay still while the text and the instruments scroll away. The clip keeps them inside the picture. */
 @media(prefers-reduced-motion:no-preference){.hero{clip-path:inset(0)}.hero>.scene:not(.front){position:fixed;inset:auto 0 0;height:calc(100vh - var(--topbar,72px));height:calc(100svh - var(--topbar,72px))}}
 .hero h1{font-weight:300;font-size:clamp(38px,5.4vw,66px);line-height:1.04}
