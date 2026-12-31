@@ -138,12 +138,22 @@ const casts = {
 };
 const scene = (k, label = '') => `<svg class="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${backs[casts[k][0]]}${casts[k][1]()}</svg>`;
 
-// The guests: soft figures against the light, raising a glass, toasting in pairs or chatting, and three ladies in evening dresses outside.
+// The guests: raising a glass, toasting in pairs or chatting. In the windows they show from the waist up; outside they stand on y.
 // `sway` (site.css) moves them a little. It is on an inner group, because CSS would replace the outer one's position.
-const guest = (x, y, side, arm, glass) => `<g transform="translate(${x} ${y}) scale(${side} 1)"><g class="sway"><circle cx="1.5" cy="-35" r="6"/><path d="M-9,0 V-17 Q-8,-27 0,-27 Q8,-27 9,-17 V0Z"/><path d="${arm}" fill="none" stroke="#43163c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M${glass} h7 l-2.6,6 h-1.8Z" fill="#c0304f"/></g></g>`;
-const cheers = (x, y, side = 1) => guest(x, y, side, 'M6,-22 L13,-29 L12,-40', '8.5,-48'); // glass up high
-const clink = (x, y, side = 1) => guest(x, y, side, 'M6,-21 L13,-20 L17,-27', '14.5,-35'); // glass held out to someone
-const chat = (x, y, side = 1) => guest(x, y, side, 'M6,-20 L11,-12 L18,-17 M-7,-20 L-11,-10', '16,-24'); // talking with the hands
+const LOOKS = [ // clothes, skin, hair, and 1 for a dress with long hair or 0 for a suit
+  ['#c04a6c', '#d9a583', '#2b1015', 1], ['#33457f', '#a86a4a', '#160a0a', 0], ['#3f8a86', '#e0b08c', '#5a2c16', 1], ['#5b2a3c', '#d9a583', '#2b1015', 0], ['#c99a45', '#9a5f41', '#160a0a', 1],
+  ['#2f5a4a', '#e0b08c', '#6b3a1c', 0], ['#7a5bb0', '#c08a66', '#2b1015', 1], ['#3a3350', '#8a5236', '#120808', 0], ['#d9694a', '#e0b08c', '#3a1a10', 1],
+];
+const guest = (x, y, side, look, arm, glass) => { const [cloth, skin, hair, dress] = LOOKS[look]; return `<g transform="translate(${x} ${y}) scale(${side} 1)"><g class="sway">${dress ? `<path d="M-8,-18 V-36 A8,8 0 0 1 8,-37 L5,-24Z" fill="${hair}"/>` : ''}
+  <path d="M-9,0 V-17 Q-8,-26 0,-26 Q8,-26 9,-17 V0Z" fill="${cloth}"/><path d="${dress ? 'M-6,-25 H6 L0,-17Z' : 'M-3.5,-26 H3.5 L0,-13Z'}" fill="${dress ? skin : '#fff'}"/><path d="M-2,-30 h4 v5 h-4Z" fill="${skin}"/><circle cx="1" cy="-35" r="6.2" fill="${skin}"/>
+  <path d="${dress ? 'M-6,-30 Q-8,-43 1,-42.5 Q8,-42 7.5,-36 Q2,-37 -1,-40 Q-3,-36 -3.5,-28Z' : 'M-5.6,-34 Q-7,-42.5 1,-42.5 Q8,-42 7,-36.5 Q2,-39 -3,-37.5Z'}" fill="${hair}"/>
+  <path d="${arm}" fill="none" stroke="${dress ? skin : cloth}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M${glass} h7 l-2.6,6 h-1.8Z" fill="#c0304f"/></g></g>`; };
+const cheers = (x, y, side, look) => guest(x, y, side, look, 'M6,-22 L13,-29 L12,-40', '8.5,-48'); // glass up high
+const clink = (x, y, side, look) => guest(x, y, side, look, 'M6,-21 L13,-20 L17,-27', '14.5,-35'); // glass held out to someone
+const chat = (x, y, side, look) => guest(x, y, side, look, 'M6,-20 L11,-12 L18,-17 M-7,-20 L-11,-10', '16,-24'); // talking with the hands
+const gent = (x, y, look, side = 1) => { const [cloth, skin, hair] = LOOKS[look]; return `<g transform="translate(${x} ${y}) scale(${side} 1)"><ellipse cy="1" rx="13" ry="3" fill="#1d0818" opacity=".5"/><path d="M-9,-60 H9 V-28 H-9Z M-8,-30 H-.6 V0 H-7Z M.6,-30 H8 L7,0 H.6Z" fill="${cloth}"/><path d="M-3.5,-60 H3.5 L0,-45Z" fill="#fff"/>
+  <path d="M7,-57 L15,-45 L20,-55 M-7,-57 L-11,-37" fill="none" stroke="${cloth}" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5,-66 h9 l-3.5,8 h-2Z" fill="#ffe9a8"/><path d="M20,-58 v5" stroke="#ffe9a8" stroke-width="1.6"/>
+  <circle cy="-69" r="7" fill="${skin}"/><path d="M-7.4,-68 Q-8,-77.5 0,-77.5 Q8,-77.5 7.4,-70.5 Q2,-73.5 -4,-71.5Z" fill="${hair}"/></g>`; };
 const lady = (x, y, dress, skin, hair, side = 1) => `<g transform="translate(${x} ${y}) scale(${side} 1)"><ellipse cy="1" rx="15" ry="3" fill="#1d0818" opacity=".5"/><path d="M-4,-4 v4 M4,-4 v4" stroke="${skin}" stroke-width="3"/><path d="M-6,-58 H6 L5,-40 L14,-4 H-14 L-5,-40Z" fill="${dress}"/>
   <path d="M7,-55 L15,-44 L20,-55 M-7,-55 L-11,-36" fill="none" stroke="${skin}" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5,-66 h9 l-3.5,8 h-2Z" fill="#ffe9a8"/><path d="M20,-58 v5" stroke="#ffe9a8" stroke-width="1.6"/>
   <circle cy="-67" r="7" fill="${skin}"/><path d="M-8,-54 V-68 A8,8 0 0 1 8,-69 Q2,-73 -3,-67 V-54Z" fill="${hair}"/></g>`;
@@ -159,7 +169,7 @@ const villa = () => {
   const wall = '#5a2348', dark = '#3b1230', trim = '#c98f9d', cream = '#f3cfc0', light = '#ffe0ae', wood = '#9a4a22', edge = '#4a1a10';
   const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
   const both = f => `${f}<g transform="translate(640 0) scale(-1 1)">${f}</g>`;
-  const pane = (x, y, w, h, who = '') => arch(x - 5, y - 6, w + 10, h + 6, trim) + arch(x, y, w, h, light) + `<g fill="#43163c" opacity=".72">${who}</g><path d="M${x + w / 2},${y} V${y + h} M${x},${y + w / 2 + 4} H${x + w}" stroke="${wall}" stroke-width="${w > 50 ? 2 : 3}"/>` + rect(x - 8, y + h, w + 16, 6, trim);
+  const pane = (x, y, w, h, who = '') => arch(x - 5, y - 6, w + 10, h + 6, trim) + arch(x, y, w, h, light) + `<g>${who}</g><path d="M${x + w / 2},${y} V${y + h} M${x},${y + w / 2 + 4} H${x + w}" stroke="${wall}" stroke-width="${w > 50 ? 2 : 3}"/>` + rect(x - 8, y + h, w + 16, 6, trim);
   const rail = (x, y, w) => rect(x, y, w, 4, cream) + [...Array(Math.floor(w / 10))].map((_, i) => rect(x + 4 + i * 10, y + 4, 3, 13, cream)).join('') + rect(x, y + 17, w, 5, cream);
   const column = x => rect(x, 222, 17, 322, 'url(#pillar)') + rect(x - 4, 214, 25, 9, cream) + rect(x - 4, 540, 25, 10, cream);
   const leaf = x => `<path d="M${x},444 h46 v42 h-46Z M${x},498 h46 v42 h-46Z" fill="#7a3519" stroke="${edge}" stroke-width="3"/>`;
@@ -168,26 +178,26 @@ const villa = () => {
   return `<defs><linearGradient id="pillar"><stop offset="0" stop-color="#f7dccf"/><stop offset=".6" stop-color="#d9a7a4"/><stop offset="1" stop-color="#a86f80"/></linearGradient></defs>
     ${winding()}
     ${rect(120, 196, 20, 44, dark)}${rect(116, 190, 28, 8, trim)}${rect(92, 282, 104, 278, wall)}<path d="M80,284 L112,226 H200 V284Z" fill="${dark}"/>${rect(82, 280, 116, 9, trim)}
-    ${pane(108, 312, 64, 80, clink(123, 392) + clink(157, 392, -1))}${rail(100, 378, 80)}${rect(92, 414, 104, 6, trim)}${pane(136, 446, 34, 86, chat(150, 532))}
+    ${pane(108, 312, 64, 80, clink(123, 392, 1, 0) + clink(157, 392, -1, 1))}${rail(100, 378, 80)}${rect(92, 414, 104, 6, trim)}${pane(136, 446, 34, 86)}
     ${rect(-10, 456, 104, 104, '#4c1b3d')}${arch(8, 478, 30, 82, cream)}${arch(11, 481, 24, 79, light)}${arch(50, 478, 30, 82, cream)}${arch(53, 481, 24, 79, light)}
-    <g fill="#43163c" opacity=".85">${clink(24, 560)}${cheers(66, 560, -1)}</g><path d="M34,532 H56 M45,532 V558 M38,559 H52" stroke="${cream}" stroke-width="3" stroke-linecap="round"/>
+    <g>${clink(24, 560, 1, 4)}${cheers(66, 560, -1, 3)}</g><path d="M34,532 H56 M45,532 V558 M38,559 H52" stroke="${cream}" stroke-width="3" stroke-linecap="round"/>
     <path d="M-26,458 L-6,420 H94 V458Z" fill="${dark}"/><path d="M-14,436 H94 M-20,447 H94" stroke="#5b2249" stroke-width="2"/>${rect(-28, 456, 122, 8, cream)}
     ${[-20, 38, 82].map(x => rect(x, 464, 9, 90, 'url(#pillar)') + rect(x - 3, 464, 15, 5, cream) + rect(x - 3, 550, 15, 6, cream)).join('')}
     ${[14, 65].map(x => `<path d="M${x},464 V472" stroke="${cream}" stroke-width="1.5"/><circle cx="${x}" cy="477" r="10" fill="#ffd9a0" opacity=".28"/><circle cx="${x}" cy="477" r="4.6" fill="#ffe9c4"/>`).join('')}${rect(-28, 555, 124, 8, trim)}${ivy}
-    ${rect(530, 432, 124, 128, '#4c1b3d')}${[540, 578, 616].map(x => arch(x - 3, 464, 34, 96, cream) + arch(x, 468, 28, 92, light)).join('')}<g fill="#43163c" opacity=".72">${chat(588, 560) + chat(633, 560, -1)}</g>
+    ${rect(530, 432, 124, 128, '#4c1b3d')}${[540, 578, 616].map(x => arch(x - 3, 464, 34, 96, cream) + arch(x, 468, 28, 92, light)).join('')}<g>${chat(588, 560, 1, 6) + chat(633, 560, -1, 1)}</g>
     <path d="M540,404 V336 M644,404 V336" stroke="${trim}" stroke-width="5"/><path d="M530,336 H654 M534,328 H650" stroke="${trim}" stroke-width="4"/><path d="M540,338 Q592,366 644,338" fill="none" stroke="${dark}" stroke-width="1.5"/>${[[553, 345], [572, 350], [592, 352], [612, 350], [631, 345]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#ffd9a0" opacity=".3"/><circle cx="${x}" cy="${y}" r="3.2" fill="#ffe9c4"/>`).join('')}
-    <g fill="#43163c">${cheers(562, 416) + clink(592, 416) + clink(626, 416, -1)}</g>${rail(526, 404, 132)}${rect(526, 426, 132, 9, trim)}
+    <g>${cheers(562, 416, 1, 8) + clink(592, 416, 1, 5) + clink(626, 416, -1, 2)}</g>${rail(526, 404, 132)}${rect(526, 426, 132, 9, trim)}
     ${rect(494, 176, 22, 60, dark)}${rect(490, 170, 30, 8, trim)}${rect(446, 262, 88, 298, wall)}<path d="M438,264 L456,190 H528 L546,264Z" fill="${dark}"/><path d="M470,262 V230 L488,210 L506,230 V262Z" fill="${wall}"/><path d="M464,232 L488,204 L512,232" fill="none" stroke="${trim}" stroke-width="5"/>${arch(479, 230, 18, 28, light)}${rect(438, 260, 108, 9, trim)}
-    ${pane(462, 300, 60, 92, clink(476, 392) + clink(508, 392, -1))}${rect(446, 412, 88, 6, trim)}${pane(474, 446, 34, 86, cheers(488, 532))}
+    ${pane(462, 300, 60, 92, clink(476, 392, 1, 0) + clink(508, 392, -1, 7))}${rect(446, 412, 88, 6, trim)}${pane(474, 446, 34, 86, cheers(488, 532, 1, 4))}
     ${rect(190, 200, 260, 360, '#6f2d56')}<path d="M172,192 L320,104 L468,192Z" fill="${dark}"/><path d="M206,182 L320,115 L434,182Z" fill="#7f3a63"/><circle cx="320" cy="156" r="17" fill="${trim}"/><circle cx="320" cy="156" r="12" fill="${light}"/><path d="M314,104 q-8,-14 6,-22 q14,8 6,22Z" fill="${cream}"/>${rect(170, 190, 300, 12, cream)}${rect(182, 202, 276, 12, trim)}
-    ${pane(258, 232, 30, 50, chat(268, 282))}${pane(305, 232, 30, 50)}${pane(352, 232, 30, 50, cheers(364, 282))}
+    ${pane(258, 232, 30, 50, chat(268, 282, 1, 6))}${pane(305, 232, 30, 50)}${pane(352, 232, 30, 50, cheers(364, 282, 1, 3))}
     ${arch(244, 316, 152, 244, cream)}${arch(254, 326, 132, 234, edge)}${arch(259, 331, 122, 229, wood)}
     <path d="M265,428 V392 a55,55 0 0 1 110,0 V428Z" fill="${light}"/><path d="M320,337 V428 M265,392 H375 M282,352 L320,392 L358,352" stroke="${wood}" stroke-width="5" fill="none"/><path d="M259,431 H381" stroke="${edge}" stroke-width="6"/>
     ${leaf(267)}${leaf(327)}<path d="M320,431 V560" stroke="${edge}" stroke-width="5"/><circle cx="313" cy="492" r="5" fill="#ffd78a"/><circle cx="327" cy="492" r="5" fill="#ffd78a"/>
     ${both(lamp + column(194) + column(232))}
     ${rect(226, 550, 188, 9, cream)}${rect(212, 558, 216, 10, '#e0b4a8')}${rect(198, 567, 244, 11, '#c08f8f')}
     ${both('<path d="M184,562 q-22,-14 -14,-44 q14,-30 28,0 q8,30 -14,44Z" fill="#2c0f26"/><path d="M172,558 h24 l-4,18 h-16Z" fill="#c08f8f"/>')}
-    ${lady(124, 577, '#c04a6c', '#d9a583', '#2b1015')}${lady(500, 578, '#c99a45', '#9a5f41', '#160a0a')}${lady(544, 578, '#3f8a86', '#c08a66', '#2b1015', -1)}`;
+    ${lady(98, 577, '#c04a6c', '#d9a583', '#2b1015')}${gent(142, 578, 1, -1)}${lady(500, 578, '#c99a45', '#9a5f41', '#160a0a')}${lady(544, 578, '#3f8a86', '#c08a66', '#2b1015', -1)}`;
 };
 // Three layers: the landscape may be cropped to fill any screen; site.css puts the villa midway between the text and the instruments.
 const heroArt = () => `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and a cuatro in front of a villa lit for an evening party">
