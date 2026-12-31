@@ -1,0 +1,41 @@
+# Render Blueprint: one free web service and one free Postgres database, like moodbee.
+# Nothing is created until you connect this repo in the Render dashboard (New > Blueprint).
+# Render deletes free databases after 30 days: move the database to a paid plan before real clients use the site.
+services:
+  - type: web
+    name: gig-helper
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    # Every deploy updates the database first. `setup` adds the starter content only when the site is brand new.
+    startCommand: flask --app wsgi db upgrade && flask --app wsgi setup && gunicorn wsgi:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/meta
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: GIGHELPER_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gig-helper-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      # Who may sign in as administrator. Several addresses: separate them with commas.
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      # For example: gig-helper.com <hello@gig-helper.com>
+      - key: MAIL_FROM
+        sync: false
+      # Set to "off" to remove the administrator's Demo/Test button.
+      - key: DEMO_BUTTON
+        value: "on"
+
+databases:
+  - name: gig-helper-db
+    plan: free
+    databaseName: gighelper
+    user: gighelper

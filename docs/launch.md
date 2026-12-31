@@ -1,0 +1,30 @@
+# Putting gig-helper.com online
+
+Do these in order. Type passwords and keys yourself, only on Render or Resend, never in a file of this project or in a chat.
+
+1. **GitHub.** The project goes to a private repository with two branches: `UAT` for trying things, `main` for the live site.
+2. **Resend** (resend.com). Add the domain `gig-helper.com` and copy the DNS records it shows into the place where you manage the
+   domain. Wait for "Verified", then create an API key with sending access only.
+3. **Render** (render.com). New > Blueprint > choose the repository. It reads `render.yaml` and asks for:
+   - `ADMIN_EMAILS`: the address you will sign in with
+   - `RESEND_API_KEY`: the key from step 2
+   - `MAIL_FROM`: `gig-helper.com <hello@gig-helper.com>`
+4. **Look at it** on the `...onrender.com` address Render shows. Click Sign in, use your email, type the code.
+5. **Settings page.** Work through "Before you open". Use "Send a test email to me".
+6. **Check Ensembles**: the six groups, their descriptions and prices are made-up starters. Change or delete them.
+7. **Add your musicians**, each with the email they will sign in with.
+8. **Demo/Test**: play each role on sample data.
+9. **Your domain.** Render > gig-helper > Settings > Custom Domains: add `www.gig-helper.com` and `gig-helper.com`, and copy the DNS
+   records it shows.
+10. **Before the first real client:** move the database to a paid plan (Render deletes free ones after 30 days). A paid web service
+    also stops the slow first visit. If you stay on the free one, set the GitHub repository variable `SITE_URL` to
+    `https://www.gig-helper.com`, so `wake.yml` keeps reminders going out.
+
+## Changing the site later
+
+Change on `UAT`, try it with `uat.bat`, then move it to `main`. Render deploys `main` by itself. If a deploy goes wrong: Render >
+gig-helper > Events > Rollback.
+
+## Taking the Demo/Test button away
+
+Render > gig-helper > Environment > `DEMO_BUTTON` = `off`. Nothing in the live data changes.

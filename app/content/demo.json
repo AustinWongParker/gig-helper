@@ -1,0 +1,555 @@
+{
+ "artists": [
+  {
+   "id": "elena",
+   "name": "Elena Marsh",
+   "role": "Violin",
+   "art": "violin",
+   "tune": "canon",
+   "bio": "Leads the quartet and handles most custom arrangements. Comfortable with click track and live singers.",
+   "email": "elena@artists.example",
+   "phone": "(555) 010-0210",
+   "videos": []
+  },
+  {
+   "id": "joel",
+   "name": "Joel Adair",
+   "role": "Violin",
+   "art": "violin",
+   "tune": "minuet",
+   "bio": "Second violin in the quartet and first call for duo ceremonies. Also plays fiddle styles.",
+   "email": "joel@artists.example",
+   "phone": "(555) 010-0211",
+   "videos": []
+  },
+  {
+   "id": "priya",
+   "name": "Priya Nand",
+   "role": "Viola",
+   "art": "viola",
+   "tune": "ode",
+   "bio": "Chamber player who covers viola in both the trio and quartet. Reads anything at sight.",
+   "email": "priya@artists.example",
+   "phone": "(555) 010-0212",
+   "videos": []
+  },
+  {
+   "id": "tomas",
+   "name": "Tomas Rivel",
+   "role": "Cello",
+   "art": "cello",
+   "tune": "canon",
+   "bio": "Anchors the string groups. Brings his own amplification and a carbon-fibre cello for outdoor dates.",
+   "email": "tomas@artists.example",
+   "phone": "(555) 010-0213",
+   "videos": []
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus Oyelle",
+   "role": "Piano",
+   "art": "piano",
+   "tune": "saints",
+   "bio": "Jazz pianist and band leader for the trio. Takes requests and plays a solo cocktail set.",
+   "email": "marcus@artists.example",
+   "phone": "(555) 010-0214",
+   "videos": []
+  },
+  {
+   "id": "ruth",
+   "name": "Ruth Okafor",
+   "role": "Double bass",
+   "art": "bass",
+   "tune": "saints",
+   "bio": "Upright bass for jazz and Latin sets. Can double on electric for late receptions.",
+   "email": "ruth@artists.example",
+   "phone": "(555) 010-0215",
+   "videos": []
+  },
+  {
+   "id": "theo",
+   "name": "Theo Brandt",
+   "role": "Drums",
+   "art": "drums",
+   "tune": "saints",
+   "bio": "Plays a compact kit at conversation volume, with brushes for cocktail hour.",
+   "email": "theo@artists.example",
+   "phone": "(555) 010-0216",
+   "videos": []
+  },
+  {
+   "id": "dani",
+   "name": "Dani Cortez",
+   "role": "Classical guitar",
+   "art": "guitar",
+   "tune": "romance",
+   "bio": "Solo and duo guitarist with a wide Spanish and Latin American repertoire.",
+   "email": "dani@artists.example",
+   "phone": "(555) 010-0217",
+   "videos": []
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia Lindell",
+   "role": "Harp",
+   "art": "solharp",
+   "tune": "green",
+   "bio": "Concert harpist. Needs step-free access and ten extra minutes for load-in.",
+   "email": "sofia@artists.example",
+   "phone": "(555) 010-0218",
+   "videos": []
+  },
+  {
+   "id": "camille",
+   "name": "Camille Duarte",
+   "role": "Singer",
+   "art": "voice",
+   "tune": "saints",
+   "bio": "Sings in English, Spanish and Portuguese. Joins the jazz trio or the quartet.",
+   "email": "camille@artists.example",
+   "phone": "(555) 010-0219",
+   "videos": []
+  },
+  {
+   "id": "nilo",
+   "name": "Nilo Reyes",
+   "role": "DJ",
+   "art": "dj",
+   "tune": "saints",
+   "bio": "Takes over after the live set and supplies the sound system for speeches.",
+   "email": "nilo@artists.example",
+   "phone": "(555) 010-0220",
+   "videos": []
+  }
+ ],
+ "clients": [
+  {
+   "id": "harper",
+   "name": "Harper Ellison",
+   "type": "Individual",
+   "org": "",
+   "email": "harper@clients.example",
+   "phone": "(555) 010-0311",
+   "website": "",
+   "notes": "Prefers text messages. Bride’s mother is the day-of contact."
+  },
+  {
+   "id": "noor",
+   "name": "Noor Haddad",
+   "type": "Individual",
+   "org": "",
+   "email": "noor@clients.example",
+   "phone": "(555) 010-0312",
+   "website": "",
+   "notes": "Anniversary dinner, wants it to stay a surprise."
+  },
+  {
+   "id": "beatriz",
+   "name": "Beatriz Fontes",
+   "type": "Wedding coordinator",
+   "org": "Fontes Weddings",
+   "email": "beatriz@clients.example",
+   "phone": "(555) 010-0313",
+   "website": "beatriz.example",
+   "notes": "Books four to six weddings a year. Sends timelines two weeks out."
+  },
+  {
+   "id": "graham",
+   "name": "Graham Pell",
+   "type": "Wedding coordinator",
+   "org": "Pell & Co. Events",
+   "email": "graham@clients.example",
+   "phone": "(555) 010-0314",
+   "website": "graham.example",
+   "notes": "Always asks for a certificate of insurance."
+  },
+  {
+   "id": "lakeside",
+   "name": "Imogen Tate",
+   "type": "Venue",
+   "org": "Lakeside House",
+   "email": "lakeside@clients.example",
+   "phone": "(555) 010-0315",
+   "website": "lakeside.example",
+   "notes": "Loading dock on the north side. Music ends by 10:30 pm."
+  },
+  {
+   "id": "northline",
+   "name": "Wes Calder",
+   "type": "Corporate",
+   "org": "Northline Studio",
+   "email": "northline@clients.example",
+   "phone": "(555) 010-0316",
+   "website": "northline.example",
+   "notes": "Needs invoices with a purchase order number."
+  },
+  {
+   "id": "amara",
+   "name": "Amara Voss",
+   "type": "Individual",
+   "org": "",
+   "email": "amara@clients.example",
+   "phone": "(555) 010-0317",
+   "website": "",
+   "notes": ""
+  },
+  {
+   "id": "julian",
+   "name": "Julian Marsh",
+   "type": "Individual",
+   "org": "",
+   "email": "julian@clients.example",
+   "phone": "(555) 010-0318",
+   "website": "",
+   "notes": "Found us through Instagram."
+  }
+ ],
+ "bookings": [
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 0,
+   "discount": 0,
+   "hours": 3,
+   "call": "17:15",
+   "venue": "Foundry Gallery",
+   "address": "48 Mill Street, Riverton",
+   "dress": "All black, no ties",
+   "equip": "House piano on site. Bring bass amp and compact kit.",
+   "parking": "Two reserved bays behind the building. Gate code sent on the day.",
+   "notes": "",
+   "status": "confirmed",
+   "deposit": true,
+   "balance": false,
+   "crew": [
+    "marcus",
+    "ruth",
+    "theo"
+   ],
+   "acks": [
+    "marcus",
+    "ruth"
+   ],
+   "rep": [
+    "jaz0",
+    "jaz2",
+    "jaz3",
+    "jaz4",
+    "lat2"
+   ],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-34T10:20"
+    },
+    {
+     "kind": "Confirmation",
+     "at": "day:-8T09:05"
+    }
+   ],
+   "touched": "day:-20",
+   "id": "b1",
+   "title": "Northline gallery opening",
+   "clientId": "northline",
+   "type": "Corporate event",
+   "ens": "jazz",
+   "date": "day:2",
+   "start": "18:30",
+   "total": 1570
+  },
+  {
+   "opts": [
+    "Custom song arrangement"
+   ],
+   "amp": true,
+   "miles": 40,
+   "discount": 0,
+   "hours": 3,
+   "call": "14:45",
+   "venue": "Lakeside House",
+   "address": "9 Shore Road, Millbrook",
+   "dress": "Formal black, long sleeves",
+   "equip": "Four armless chairs supplied. Bring stands, clips and stand lights.",
+   "parking": "Free lot by the north loading dock. Unload first, then move cars.",
+   "notes": "",
+   "status": "confirmed",
+   "deposit": true,
+   "balance": false,
+   "crew": [
+    "elena",
+    "joel",
+    "priya",
+    "tomas"
+   ],
+   "acks": [
+    "elena",
+    "tomas"
+   ],
+   "rep": [
+    "cer0",
+    "cer5",
+    "cla4",
+    "pop0",
+    "pop3",
+    "fil0"
+   ],
+   "repNote": "Canon in D for the processional, please. A Thousand Years as we sign.",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-34T10:20"
+    },
+    {
+     "kind": "Confirmation",
+     "at": "day:-8T09:05"
+    }
+   ],
+   "touched": "day:-30",
+   "id": "b2",
+   "title": "Ellison and Reed wedding",
+   "clientId": "harper",
+   "type": "Wedding ceremony",
+   "ens": "quartet",
+   "date": "sat:1",
+   "start": "16:00",
+   "total": 2140
+  },
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 0,
+   "discount": 0,
+   "hours": 2,
+   "call": "12:45",
+   "venue": "The Glasshouse",
+   "address": "210 Orchard Lane, Ashby",
+   "dress": "Soft neutrals, no black",
+   "equip": "Harp trolley, two stands, bench.",
+   "parking": "Street parking. Harpist may use the service drive.",
+   "notes": "",
+   "status": "confirmed",
+   "deposit": true,
+   "balance": false,
+   "crew": [
+    "sofia",
+    "elena"
+   ],
+   "acks": [
+    "sofia"
+   ],
+   "rep": [
+    "cla3",
+    "cla5"
+   ],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-34T10:20"
+    },
+    {
+     "kind": "Confirmation",
+     "at": "day:-8T09:05"
+    }
+   ],
+   "touched": "day:-12",
+   "id": "b3",
+   "title": "Fontes winter tea",
+   "clientId": "beatriz",
+   "type": "Private party",
+   "ens": "harp",
+   "date": "day:17",
+   "start": "14:00",
+   "total": 950
+  },
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 40,
+   "discount": 0,
+   "hours": 3,
+   "call": "16:15",
+   "venue": "Lakeside House",
+   "address": "9 Shore Road, Millbrook",
+   "dress": "Formal black",
+   "equip": "Stands and clips. Venue supplies chairs and power.",
+   "parking": "North loading dock lot.",
+   "notes": "",
+   "status": "confirmed",
+   "deposit": true,
+   "balance": false,
+   "crew": [
+    "joel",
+    "priya",
+    "tomas"
+   ],
+   "acks": [],
+   "rep": [],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-34T10:20"
+    },
+    {
+     "kind": "Confirmation",
+     "at": "day:-8T09:05"
+    }
+   ],
+   "touched": "day:-9",
+   "id": "b4",
+   "title": "Tate and Moreau wedding",
+   "clientId": "lakeside",
+   "type": "Wedding reception",
+   "ens": "trio",
+   "date": "sat:5",
+   "start": "17:30",
+   "total": 1435
+  },
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 0,
+   "discount": 0,
+   "hours": 2,
+   "call": "",
+   "venue": "Casa Lume",
+   "address": "",
+   "dress": "",
+   "equip": "",
+   "parking": "",
+   "notes": "",
+   "status": "accepted",
+   "deposit": false,
+   "balance": false,
+   "crew": [
+    "dani",
+    "joel"
+   ],
+   "acks": [],
+   "rep": [],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-34T10:20"
+    }
+   ],
+   "touched": "day:-2",
+   "id": "b5",
+   "title": "Haddad anniversary dinner",
+   "clientId": "noor",
+   "type": "Private party",
+   "ens": "spanish",
+   "date": "day:24",
+   "start": "19:00",
+   "total": 780
+  },
+  {
+   "opts": [
+    "Add a singer"
+   ],
+   "amp": true,
+   "miles": 0,
+   "discount": 0,
+   "hours": 3,
+   "call": "",
+   "venue": "St. Alder Chapel",
+   "address": "2 Chapel Hill, Ashby",
+   "dress": "",
+   "equip": "",
+   "parking": "",
+   "notes": "",
+   "status": "sent",
+   "deposit": false,
+   "balance": false,
+   "crew": [],
+   "acks": [],
+   "rep": [],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-5T10:20"
+    }
+   ],
+   "touched": "day:-5",
+   "id": "b6",
+   "title": "Pell spring wedding",
+   "clientId": "graham",
+   "type": "Wedding ceremony",
+   "ens": "quartet",
+   "date": "sat:11",
+   "start": "15:00",
+   "total": 2330
+  },
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 0,
+   "discount": 0,
+   "hours": 2,
+   "call": "",
+   "venue": "",
+   "address": "",
+   "dress": "",
+   "equip": "",
+   "parking": "",
+   "notes": "",
+   "status": "sent",
+   "deposit": false,
+   "balance": false,
+   "crew": [],
+   "acks": [],
+   "rep": [],
+   "repNote": "",
+   "emails": [
+    {
+     "kind": "Quote",
+     "at": "day:-1T10:20"
+    }
+   ],
+   "touched": "day:-1",
+   "id": "b7",
+   "title": "Voss engagement party",
+   "clientId": "amara",
+   "type": "Private party",
+   "ens": "duo",
+   "date": "sat:7",
+   "start": "18:00",
+   "total": 750
+  },
+  {
+   "opts": [],
+   "amp": false,
+   "miles": 0,
+   "discount": 0,
+   "hours": 2,
+   "call": "",
+   "venue": "Home in Riverton",
+   "address": "",
+   "dress": "",
+   "equip": "",
+   "parking": "",
+   "notes": "About 60 guests, small living room. Is there a version without drums?",
+   "status": "request",
+   "deposit": false,
+   "balance": false,
+   "crew": [],
+   "acks": [],
+   "rep": [],
+   "repNote": "",
+   "emails": [],
+   "touched": "day:0",
+   "id": "b8",
+   "title": "Julian Marsh, birthday",
+   "clientId": "julian",
+   "type": "Private party",
+   "ens": "jazz",
+   "date": "sat:8",
+   "start": "20:00",
+   "total": 1250
+  }
+ ]
+}

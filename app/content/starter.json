@@ -1,0 +1,358 @@
+{
+ "ensembles": [
+  {
+   "id": "quartet",
+   "name": "String quartet",
+   "line": "Two violins, viola and cello",
+   "price": 1400,
+   "hour": 350,
+   "art": "quartet",
+   "tune": "canon",
+   "about": "The full sound for a ceremony or a large room. Classical repertoire, film themes and pop arrangements all sit well here.",
+   "options": [
+    [
+     "Add a singer",
+     400
+    ],
+    [
+     "Custom song arrangement",
+     150
+    ],
+    [
+     "Prelude in a second location",
+     200
+    ]
+   ],
+   "videos": []
+  },
+  {
+   "id": "trio",
+   "name": "String trio",
+   "line": "Violin, viola and cello",
+   "price": 1100,
+   "hour": 275,
+   "art": "trio",
+   "tune": "ode",
+   "about": "Nearly the richness of a quartet in a smaller footprint. A good fit for dinners and mid-size ceremonies.",
+   "options": [
+    [
+     "Swap viola for second violin",
+     0
+    ],
+    [
+     "Custom song arrangement",
+     130
+    ]
+   ],
+   "videos": []
+  },
+  {
+   "id": "duo",
+   "name": "Violin and cello duo",
+   "line": "Violin and cello",
+   "price": 750,
+   "hour": 190,
+   "art": "duo",
+   "tune": "minuet",
+   "about": "Intimate and flexible. Fits a chapel aisle, a gallery corner or a private dining room.",
+   "options": [
+    [
+     "Add a pianist",
+     380
+    ],
+    [
+     "Custom song arrangement",
+     110
+    ]
+   ],
+   "videos": []
+  },
+  {
+   "id": "jazz",
+   "name": "Jazz trio",
+   "line": "Piano, double bass and drums",
+   "price": 1250,
+   "hour": 320,
+   "art": "jazz",
+   "tune": "saints",
+   "about": "Standards, bossa nova and swing for cocktail hours and receptions, at a volume guests can talk over.",
+   "options": [
+    [
+     "Add a singer",
+     400
+    ],
+    [
+     "Digital piano rental",
+     160
+    ]
+   ],
+   "videos": []
+  },
+  {
+   "id": "spanish",
+   "name": "Guitar and violin duo",
+   "line": "Classical guitar and violin",
+   "price": 780,
+   "hour": 195,
+   "art": "spanish",
+   "tune": "romance",
+   "about": "Spanish and Latin American music, acoustic pop and warm background sets for outdoor events.",
+   "options": [
+    [
+     "Add hand percussion",
+     260
+    ],
+    [
+     "Custom song arrangement",
+     110
+    ]
+   ],
+   "videos": []
+  },
+  {
+   "id": "harp",
+   "name": "Harp and violin duo",
+   "line": "Concert harp and violin",
+   "price": 950,
+   "hour": 240,
+   "art": "harp",
+   "tune": "green",
+   "about": "A striking picture as guests arrive, with a soft sound for ceremonies, teas and winter receptions.",
+   "options": [
+    [
+     "Add a cellist",
+     320
+    ],
+    [
+     "Custom song arrangement",
+     130
+    ]
+   ],
+   "videos": []
+  }
+ ],
+ "repertoire": [
+  {
+   "id": "cer0",
+   "genre": "Ceremony",
+   "title": "Canon in D",
+   "by": "Pachelbel"
+  },
+  {
+   "id": "cer1",
+   "genre": "Ceremony",
+   "title": "Bridal Chorus",
+   "by": "Wagner"
+  },
+  {
+   "id": "cer2",
+   "genre": "Ceremony",
+   "title": "Wedding March",
+   "by": "Mendelssohn"
+  },
+  {
+   "id": "cer3",
+   "genre": "Ceremony",
+   "title": "Trumpet Voluntary",
+   "by": "Clarke"
+  },
+  {
+   "id": "cer4",
+   "genre": "Ceremony",
+   "title": "Ave Maria",
+   "by": "Schubert"
+  },
+  {
+   "id": "cer5",
+   "genre": "Ceremony",
+   "title": "Jesu, Joy of Man’s Desiring",
+   "by": "Bach"
+  },
+  {
+   "id": "cer6",
+   "genre": "Ceremony",
+   "title": "Arrival of the Queen of Sheba",
+   "by": "Handel"
+  },
+  {
+   "id": "cla0",
+   "genre": "Classical",
+   "title": "Air on the G String",
+   "by": "Bach"
+  },
+  {
+   "id": "cla1",
+   "genre": "Classical",
+   "title": "Eine kleine Nachtmusik",
+   "by": "Mozart"
+  },
+  {
+   "id": "cla2",
+   "genre": "Classical",
+   "title": "Spring, from The Four Seasons",
+   "by": "Vivaldi"
+  },
+  {
+   "id": "cla3",
+   "genre": "Classical",
+   "title": "Clair de lune",
+   "by": "Debussy"
+  },
+  {
+   "id": "cla4",
+   "genre": "Classical",
+   "title": "The Swan",
+   "by": "Saint-Saëns"
+  },
+  {
+   "id": "cla5",
+   "genre": "Classical",
+   "title": "Salut d’amour",
+   "by": "Elgar"
+  },
+  {
+   "id": "cla6",
+   "genre": "Classical",
+   "title": "Meditation from Thaïs",
+   "by": "Massenet"
+  },
+  {
+   "id": "pop0",
+   "genre": "Pop and rock",
+   "title": "A Thousand Years",
+   "by": "Christina Perri"
+  },
+  {
+   "id": "pop1",
+   "genre": "Pop and rock",
+   "title": "Perfect",
+   "by": "Ed Sheeran"
+  },
+  {
+   "id": "pop2",
+   "genre": "Pop and rock",
+   "title": "Viva la Vida",
+   "by": "Coldplay"
+  },
+  {
+   "id": "pop3",
+   "genre": "Pop and rock",
+   "title": "Can’t Help Falling in Love",
+   "by": "Elvis Presley"
+  },
+  {
+   "id": "pop4",
+   "genre": "Pop and rock",
+   "title": "Here Comes the Sun",
+   "by": "The Beatles"
+  },
+  {
+   "id": "pop5",
+   "genre": "Pop and rock",
+   "title": "All of Me",
+   "by": "John Legend"
+  },
+  {
+   "id": "pop6",
+   "genre": "Pop and rock",
+   "title": "Halo",
+   "by": "Beyoncé"
+  },
+  {
+   "id": "jaz0",
+   "genre": "Jazz",
+   "title": "Fly Me to the Moon",
+   "by": "Bart Howard"
+  },
+  {
+   "id": "jaz1",
+   "genre": "Jazz",
+   "title": "The Way You Look Tonight",
+   "by": "Jerome Kern"
+  },
+  {
+   "id": "jaz2",
+   "genre": "Jazz",
+   "title": "Autumn Leaves",
+   "by": "Joseph Kosma"
+  },
+  {
+   "id": "jaz3",
+   "genre": "Jazz",
+   "title": "Take the A Train",
+   "by": "Billy Strayhorn"
+  },
+  {
+   "id": "jaz4",
+   "genre": "Jazz",
+   "title": "Misty",
+   "by": "Erroll Garner"
+  },
+  {
+   "id": "jaz5",
+   "genre": "Jazz",
+   "title": "At Last",
+   "by": "Harry Warren"
+  },
+  {
+   "id": "lat0",
+   "genre": "Latin",
+   "title": "Bésame Mucho",
+   "by": "Consuelo Velázquez"
+  },
+  {
+   "id": "lat1",
+   "genre": "Latin",
+   "title": "Por una Cabeza",
+   "by": "Carlos Gardel"
+  },
+  {
+   "id": "lat2",
+   "genre": "Latin",
+   "title": "The Girl from Ipanema",
+   "by": "Antônio Carlos Jobim"
+  },
+  {
+   "id": "lat3",
+   "genre": "Latin",
+   "title": "Libertango",
+   "by": "Astor Piazzolla"
+  },
+  {
+   "id": "lat4",
+   "genre": "Latin",
+   "title": "Cielito Lindo",
+   "by": "Quirino Mendoza y Cortés"
+  },
+  {
+   "id": "fil0",
+   "genre": "Film",
+   "title": "Moon River",
+   "by": "Henry Mancini"
+  },
+  {
+   "id": "fil1",
+   "genre": "Film",
+   "title": "Gabriel’s Oboe",
+   "by": "Ennio Morricone"
+  },
+  {
+   "id": "fil2",
+   "genre": "Film",
+   "title": "Cinema Paradiso",
+   "by": "Ennio Morricone"
+  },
+  {
+   "id": "fil3",
+   "genre": "Film",
+   "title": "La La Land: City of Stars",
+   "by": "Justin Hurwitz"
+  },
+  {
+   "id": "fil4",
+   "genre": "Film",
+   "title": "Beauty and the Beast",
+   "by": "Alan Menken"
+  }
+ ]
+}

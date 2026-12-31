@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "gig-helper", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "scripts\\run.bat"], "port": 5200, "autoPort": true, "env": { "GIGHELPER_ENV": "dev" } }
+  ]
+}
