@@ -1,6 +1,6 @@
-# Render Blueprint: one free web service and one free Postgres database, like moodbee.
+# Render Blueprint: one free web service and one small paid Postgres database (about $6.30 a month in December 2026).
 # Nothing is created until you connect this repo in the Render dashboard (New > Blueprint).
-# Render deletes free databases after 30 days: move the database to a paid plan before real clients use the site.
+# Paid, because Render allows one free database per workspace and deletes free ones after 30 days.
 services:
   - type: web
     name: gig-helper
@@ -36,6 +36,8 @@ services:
 
 databases:
   - name: gig-helper-db
-    plan: free
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    ipAllowList: [] # only services on Render can connect
     databaseName: gighelper
     user: gighelper

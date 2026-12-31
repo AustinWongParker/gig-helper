@@ -16,9 +16,9 @@ Do these in order. Type passwords and keys yourself, only on Render or Resend, n
 8. **Demo/Test**: play each role on sample data.
 9. **Your domain.** Render > gig-helper > Settings > Custom Domains: add `www.gig-helper.com` and `gig-helper.com`, and copy the DNS
    records it shows.
-10. **Before the first real client:** move the database to a paid plan (Render deletes free ones after 30 days). A paid web service
-    also stops the slow first visit. If you stay on the free one, set the GitHub repository variable `SITE_URL` to
-    `https://www.gig-helper.com`, so `wake.yml` keeps reminders going out.
+10. **Before the first real client:** decide about the web service. The free one sleeps when nobody visits, so the first visit is slow.
+    If you stay on it, set the GitHub repository variable `SITE_URL` to `https://www.gig-helper.com`, so `wake.yml` keeps
+    reminders going out. The database is already a paid one (about $6.30 a month), so it doesn't expire.
 
 ## Changing the site later
 

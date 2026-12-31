@@ -44,7 +44,6 @@ blocked during such an attack. Replacing `SECRET_KEY` on Render clears all limit
 ## Not tested
 
 - The real Render, Cloudflare and Resend setup: it doesn't exist yet. `docs/launch.md` has the checks to do there.
-- Postgres while running: tables were generated for it, but tests here used SQLite. `.github/workflows/tests.yml` runs every test on
-  Postgres after the first push. Two changes at the same instant are held apart only by Postgres.
+- Two changes at the same instant on Postgres. The tests themselves pass on Postgres (`.github/workflows/tests.yml`).
 - Overload attacks. Cloudflare in front of Render handles the usual ones.
 - The administrator's mailbox is the key to everything: protect it with two-step sign-in.
