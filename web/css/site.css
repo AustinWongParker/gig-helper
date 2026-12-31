@@ -44,10 +44,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
    landscape's ground line, wherever the screen's shape puts it. --front: the instruments' width, of which 12% on the left is empty. */
 .hero{--head:6.35;--left:max(var(--edge),17vw - 100px);--right:max(var(--edge),12vw - 95px);--tall:max(560px,100vh - var(--bars,72px));--sky:var(--tall);
 --front:min(30vw,.752*var(--tall),862px);--from:calc(var(--left) + var(--head)*min(66px,5.4vw));--to:calc(100vw - var(--right) - .876*var(--front) - 16px);
---villa:min(.86*(var(--to) - var(--from)),.85*var(--tall))}
+--villa:min(1.06*(var(--to) - var(--from)),.8*var(--tall))}
 .hero:lang(es){--head:7.1}.hero:lang(fr){--head:7.85}/* the headline's width, in letter heights */
 .hero>.front{inset:auto var(--right) 0 auto;width:var(--front);height:auto;aspect-ratio:630/804}
-.hero>.house{position:absolute;overflow:visible;width:var(--villa);height:calc(var(--villa)*430/600);left:calc((var(--from) + var(--to) - var(--villa))/2);bottom:calc(var(--sky)/2 - 190*max(100vw/1440,var(--sky)/900))}
+.hero>.house{position:absolute;overflow:visible;width:var(--villa);height:calc(var(--villa)*.875);left:calc((var(--from) + var(--to) - var(--villa))/2);bottom:calc(var(--sky)/2 - 190*max(100vw/1440,var(--sky)/900))}
 .hero div{position:relative;margin-left:var(--left);padding:70px 16px 0 0;max-width:600px}
 /* The house and sky stay still while the text and the instruments scroll away. The clip keeps them inside the picture. */
 @media(prefers-reduced-motion:no-preference){.hero{clip-path:inset(0)}.hero>.scene:not(.front){position:fixed;inset:auto 0 0;height:calc(100vh - var(--topbar,72px));height:calc(100svh - var(--topbar,72px))}.hero{--sky:calc(100vh - var(--topbar,72px))}.hero>.house{position:fixed}}
@@ -162,7 +162,7 @@ dialog .in{padding:26px}dialog.film{width:min(900px,calc(100vw - 24px));backgrou
 @media(min-width:1001px) and (max-width:1240px){.hero p:not(.row){max-width:30ch}}
 @media(max-width:900px){.many .site .brand{font-size:20px}.many .right{gap:8px}.many .pill{padding:10px 11px;font-size:13px}.many .seg a{padding:10px 8px;font-size:13px}.many #langbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:1000px){
-.hero{align-items:flex-start;min-height:800px;background:#4b1a48}.hero>.scene,.hero>.scene:not(.front){top:auto;height:440px}.hero{--sky:440px;--left:var(--edge);--right:var(--edge);--front:min(337px,68vw);--from:var(--edge);--villa:min(1.1*(var(--to) - var(--from)),340px)}.hero>.front{height:auto}.hero div{padding-top:40px}
+.hero{align-items:flex-start;min-height:800px;background:#4b1a48}.hero>.scene,.hero>.scene:not(.front){top:auto;height:440px}.hero{--sky:440px;--left:var(--edge);--right:var(--edge);--front:min(337px,68vw);--from:var(--edge);--villa:min(1.15*(var(--to) - var(--from)),360px)}.hero>.front{height:auto}.hero div{padding-top:40px}
 .desk{display:block;background:none}.side{padding:0;top:0}.desked .site{position:static}.side nav{display:flex;overflow-x:auto}.side nav a{flex:none;gap:8px;padding:14px 16px}
 .quote,.cols{grid-template-columns:minmax(0,1fr)}.ticket .go{margin-top:12px}.ev{grid-template-columns:76px minmax(0,1fr)}.ev>:nth-child(n+3){grid-column:2}.ev>.tag{justify-self:start}
 .social{grid-template-columns:repeat(2,minmax(0,1fr))}.social a{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}

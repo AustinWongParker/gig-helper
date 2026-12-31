@@ -134,18 +134,33 @@ const casts = {
 };
 const scene = (k, label = '') => `<svg class="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${backs[casts[k][0]]}${casts[k][1]()}</svg>`;
 
-// The villa on its own, 600 wide and standing on y = 430: arched double doors at the end of the road, which runs on below the drawing.
+// The villa on its own, 640 wide and standing on y = 560: wings, two floors, a columned entrance with arched double doors, and a dome.
+// The road runs on below the drawing, to the bottom of the picture.
 const villa = () => {
-  const windows = [66, 128, 432, 494].map(x => arch(x - 5, 262, 50, 100, '#3b1230') + arch(x, 268, 40, 90, '#ffe0ae') + `<path d="M${x + 20},268 V358 M${x},312 H${x + 40}" stroke="#552042" stroke-width="3"/>`).join('');
-  const leaf = x => `<path d="M${x},316 h40 v44 h-40Z M${x},374 h40 v42 h-40Z" fill="#7a3519" stroke="#4a1a10" stroke-width="3"/>`;
-  const lamp = x => `<circle cx="${x}" cy="318" r="24" fill="#ffd9a0" opacity=".2"/><path d="M${x - 7},308 h14 l-3,22 h-8Z" fill="#ffe9c4"/><path d="M${x - 9},308 L${x},297 L${x + 9},308Z" fill="#24101f"/>`;
-  return `<path d="M222,430 H378 L980,1180 H-380Z" fill="#8f4a5f"/><path d="M222,430 H378 L392,448 H208Z" fill="#ffe0ae" opacity=".35"/>
-    <path d="M40,430 V226 H560 V430Z" fill="#552042"/><path d="M20,230 L72,176 H528 L580,230Z" fill="#3b1230"/>${windows}
-    <path d="M190,430 V132 H410 V430Z" fill="#6a2a52"/><path d="M168,138 L300,58 L432,138Z" fill="#3b1230"/><path d="M190,150 H410" stroke="#7f3a63" stroke-width="5"/><circle cx="300" cy="108" r="13" fill="#ffe0ae"/>
-    ${arch(224, 172, 152, 258, '#f3cfc0')}${arch(234, 182, 132, 248, '#4a1a10')}${arch(239, 187, 122, 243, '#9a4a22')}
-    <path d="M245,300 V248 a55,55 0 0 1 110,0 V300Z" fill="#ffe0ae"/><path d="M300,193 V300 M245,248 H355 M262,208 L300,248 L338,208" stroke="#9a4a22" stroke-width="5" fill="none"/><path d="M239,302 H361" stroke="#4a1a10" stroke-width="5"/>
-    ${leaf(249)}${leaf(311)}<path d="M300,302 V430" stroke="#4a1a10" stroke-width="5"/><circle cx="293" cy="368" r="4.5" fill="#ffd78a"/><circle cx="307" cy="368" r="4.5" fill="#ffd78a"/>
-    ${lamp(207)}${lamp(393)}<path d="M212,422 H388 V432 H212Z" fill="#f3cfc0"/><path d="M202,431 H398 V442 H202Z" fill="#d9a99f"/>`;
+  const wall = '#5a2348', dark = '#3b1230', trim = '#c98f9d', cream = '#f3cfc0', light = '#ffe0ae', wood = '#9a4a22', edge = '#4a1a10';
+  const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const both = f => [0, 1].map(i => i ? `<g transform="translate(640 0) scale(-1 1)">${f}</g>` : f).join('');
+  const window_ = (x, y, w, h) => arch(x - 5, y - 6, w + 10, h + 6, trim) + arch(x, y, w, h, light) + `<path d="M${x + w / 2},${y} V${y + h} M${x},${y + w / 2 + 4} H${x + w}" stroke="${wall}" stroke-width="3"/>` + rect(x - 8, y + h, w + 16, 6, trim);
+  const balcony = x => rect(x - 12, 392, 60, 5, cream) + [0, 1, 2, 3, 4, 5].map(i => rect(x - 9 + i * 10, 378, 3, 14, cream)).join('') + rect(x - 12, 375, 60, 4, cream);
+  const column = x => rect(x, 222, 17, 322, 'url(#pillar)') + rect(x - 4, 214, 25, 9, cream) + rect(x - 4, 540, 25, 10, cream);
+  const leaf = x => `<path d="M${x},444 h46 v42 h-46Z M${x},498 h46 v42 h-46Z" fill="#7a3519" stroke="${edge}" stroke-width="3"/>`;
+  const lamp = `<circle cx="222" cy="430" r="26" fill="#ffd9a0" opacity=".22"/><path d="M215,419 h14 l-3,23 h-8Z" fill="#ffe9c4"/><path d="M212,419 L222,406 L232,419Z" fill="${dark}"/>`;
+  return `<defs><linearGradient id="pillar"><stop offset="0" stop-color="#f7dccf"/><stop offset=".6" stop-color="#d9a7a4"/><stop offset="1" stop-color="#a86f80"/></linearGradient></defs>
+    <path d="M228,560 H412 L1120,1380 H-480Z" fill="#8f4a5f"/><path d="M228,560 H412 L432,584 H208Z" fill="${light}" opacity=".35"/>
+    ${rect(286, 62, 68, 60, wall)}${rect(280, 58, 80, 8, trim)}<path d="M284,58 a36,42 0 0 1 72,0Z" fill="${dark}"/><path d="M320,18 V-6" stroke="${cream}" stroke-width="4"/><circle cx="320" cy="-6" r="5" fill="${light}"/>${[296, 314, 332].map(x => arch(x, 76, 12, 30, light)).join('')}
+    ${both(`${rect(118, 176, 24, 52, dark)}${rect(113, 170, 34, 8, trim)}`)}
+    <path d="M52,274 L112,204 H528 L588,274Z" fill="${dark}"/>
+    ${both(`${rect(2, 440, 88, 120, '#4c1b3d')}${rect(0, 434, 92, 8, trim)}${[0, 1, 2, 3, 4, 5, 6, 7].map(i => rect(4 + i * 10, 420, 4, 14, trim)).join('')}${rect(0, 416, 92, 5, trim)}${window_(27, 468, 36, 72)}`)}
+    ${rect(70, 280, 500, 280, wall)}${rect(58, 270, 524, 11, trim)}${rect(70, 410, 500, 6, trim)}${rect(70, 550, 500, 10, '#7f3a63')}
+    ${both(`${window_(92, 306, 36, 72)}${window_(150, 306, 36, 72)}${balcony(92)}${balcony(150)}${window_(92, 440, 36, 92)}${window_(150, 440, 36, 92)}`)}
+    ${rect(190, 200, 260, 360, '#6f2d56')}<path d="M172,192 L320,104 L468,192Z" fill="${dark}"/><path d="M206,182 L320,115 L434,182Z" fill="#7f3a63"/><circle cx="320" cy="156" r="17" fill="${trim}"/><circle cx="320" cy="156" r="12" fill="${light}"/>${rect(170, 190, 300, 12, cream)}${rect(182, 202, 276, 12, trim)}
+    ${[258, 305, 352].map(x => window_(x, 232, 30, 50)).join('')}
+    ${arch(244, 316, 152, 244, cream)}${arch(254, 326, 132, 234, edge)}${arch(259, 331, 122, 229, wood)}
+    <path d="M265,428 V392 a55,55 0 0 1 110,0 V428Z" fill="${light}"/><path d="M320,337 V428 M265,392 H375 M282,352 L320,392 L358,352" stroke="${wood}" stroke-width="5" fill="none"/><path d="M259,431 H381" stroke="${edge}" stroke-width="6"/>
+    ${leaf(267)}${leaf(327)}<path d="M320,431 V560" stroke="${edge}" stroke-width="5"/><circle cx="313" cy="492" r="5" fill="#ffd78a"/><circle cx="327" cy="492" r="5" fill="#ffd78a"/>
+    ${both(lamp + column(194) + column(236 - 4))}
+    ${rect(226, 550, 188, 9, cream)}${rect(212, 558, 216, 10, '#e0b4a8')}${rect(198, 567, 244, 11, '#c08f8f')}
+    ${both('<path d="M170,562 q-26,-14 -16,-44 q16,-34 32,0 q10,30 -16,44Z" fill="#2c0f26"/><path d="M158,558 h24 l-4,18 h-16Z" fill="#c08f8f"/>')}`;
 };
 // Three layers: the landscape may be cropped to fill any screen; site.css puts the villa midway between the text and the instruments.
 const heroArt = () => `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and a cuatro in front of a villa lit for an evening party">
@@ -153,7 +168,7 @@ const heroArt = () => `<svg class="scene" viewBox="0 0 1440 900" preserveAspectR
   <path d="M0,500 Q240,390 520,470 T1000,430 T1440,470 V900 H0Z" fill="#a9486a"/><path d="M0,570 Q260,480 560,560 T1440,520 V900 H0Z" fill="#7b2b50"/>
   ${[60, 150, 226, 470, 1120, 1210, 1330].map((x, i) => `<path d="M${x},680 Q${x - 26},${500 - i % 3 * 40} ${x},${400 - i % 3 * 46} Q${x + 26},${500 - i % 3 * 40} ${x},680Z" fill="${i % 2 ? '#431436' : '#54193f'}"/>`).join('')}
   <path d="M0,650 Q500,600 1440,640 V900 H0Z" fill="#431436"/><path d="M0,800 Q700,740 1440,790 V900 H0Z" fill="#260a20"/>${bulbs(1440, 170, 30, 50)}
-  </svg><svg class="house" viewBox="0 0 600 430" aria-hidden="true">${villa()}</svg><svg class="scene front" viewBox="810 96 630 804" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+  </svg><svg class="house" viewBox="0 0 640 560" aria-hidden="true">${villa()}</svg><svg class="scene front" viewBox="810 96 630 804" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
   ${cuatro(1000, 540, 1.75, -18)}${strings(1226, 452, 2.38, 10, { pin: true })}${bow(1376, 610, 1.9, -7)}</svg>`;
 
 // Platform logos in their own colors, 24 x 24 (shapes from simple-icons, CC0). Trademarks of their owners, used only to link to them.
