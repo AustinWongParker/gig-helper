@@ -75,18 +75,20 @@ const videoLinks = (x, list) => x.videos.map((v, i) => `<li><a href="${esc(safeU
 const dt = d => d ? `<div class="dt">${fdate(d, { month: 'short' })}<b>${D(d).getDate()}</b>${fdate(d, { weekday: 'short' })}</div>` : '<div class="dt">–</div>';
 const statusTag = b => b.status === 'confirmed' ? '<span class="tag ok">Confirmed</span>' : `<span class="tag">${{ request: 'New request', sent: 'Quote sent', accepted: 'Accepted' }[b.status]}</span>`;
 
-// ---------- Top bar ----------
+// ---------- The one bar at the top, and the red strip while playing in Demo/Test ----------
+const NAV = [['ensembles', 'Ensembles'], ['quote', 'Request a quote'], ['social', 'Social media'], ['contact', 'Contact'], ['my-event', 'My event']];
+let navAt = null; // the website page that is open, or null on the administrator's and musicians' pages
 function bar() {
-  const me = S.me, d = me.demo, role = location.hash.match(/^#(admin|musician)-/)?.[1] || 'client';
-  document.body.classList.toggle('demo', !!d); $('#uat').hidden = !S.banner; $('#uat').textContent = S.banner || '';
-  $('#bar').innerHTML = d
-    ? `<b>Demo/Test: sample data, no email is sent</b><div class="seg" role="group" aria-label="Play the part of">${[['visitor', 'Visitor'], ['client', 'Client'], ['admin', 'Administrator'], ['musician', 'Musician']].map(([k, l]) => `<button data-act="play" data-role="${k}" ${d.role === k ? 'aria-current="true"' : ''}>${l}</button>`).join('')}</div>${d.role === 'client' || d.role === 'musician' ? `<select id="playas" aria-label="Play the part of">${opt(d.role === 'client' ? d.clients : d.artists, d.as)}</select>` : ''}<button class="txt" data-act="demoreset">Reset demo</button><button class="txt" data-act="demoexit">Exit demo</button>`
-    : `${me.admin || me.musician ? `<div class="seg" role="group" aria-label="Sections">${[['client', 'home', 'Website', 1], ['admin', 'admin-quotes', 'Administrator', me.admin], ['musician', 'musician-calendar', 'Musician', me.musician]].filter(x => x[3]).map(([r, h, l]) => `<a href="#${h}" ${role === r ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</div>` : `<span class="phone">${esc(S.settings.phone)}</span>`}
-      ${me.canDemo ? '<button class="demobtn" data-act="play" data-role="admin">Demo/Test</button>' : ''}${me.email ? '<button class="txt" data-act="signout">Sign out</button>' : '<a class="txt" href="#sign-in">Sign in</a>'}`;
+  const me = S.me, d = me.demo, role = location.hash.match(/^#(admin|musician)-/)?.[1] || 'client', many = !d && (me.admin || me.musician);
+  document.body.classList.toggle('desked', navAt === null); document.body.classList.toggle('many', !!many);
+  $('#uat').hidden = !S.banner; $('#uat').textContent = S.banner || ''; $('#demobar').hidden = !d;
+  $('#demobar').innerHTML = d ? `<b>Demo/Test: sample data, no email is sent</b><div class="seg" role="group" aria-label="Play the part of">${[['visitor', 'Visitor'], ['client', 'Client'], ['admin', 'Administrator'], ['musician', 'Musician']].map(([k, l]) => `<button data-act="play" data-role="${k}" ${d.role === k ? 'aria-current="true"' : ''}>${l}</button>`).join('')}</div>${d.role === 'client' || d.role === 'musician' ? `<select id="playas" aria-label="Play the part of">${opt(d.role === 'client' ? d.clients : d.artists, d.as)}</select>` : ''}<button class="txt" data-act="demoreset">Reset demo</button><button class="txt" data-act="demoexit">Exit demo</button>` : '';
+  $('#mainnav').innerHTML = navAt === null ? '' : NAV.map(([h, l]) => `<a href="#${h}" ${navAt === h ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+  $('#bar').innerHTML = `${many ? `<div class="seg" role="group" aria-label="Sections">${[['client', 'home', 'Website', 1], ['admin', 'admin-quotes', 'Administrator', me.admin], ['musician', 'musician-calendar', 'Musician', me.musician]].filter(x => x[3]).map(([r, h, l]) => `<a href="#${h}" ${role === r ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</div>` : ''}${me.canDemo && !d ? '<button class="pill full" data-act="play" data-role="admin">Demo/Test</button>' : ''}${d ? '' : me.email ? '<button class="pill" data-act="signout">Sign out</button>' : '<a class="btn pill" href="#sign-in">Sign in</a>'}`;
 }
 
 // ---------- Public website ----------
-const siteHead = cur => `<header class="site"><a class="brand" href="#home">${BRAND}</a><nav aria-label="Main">${[['ensembles', 'Ensembles'], ['quote', 'Request a quote'], ['social', 'Social media'], ['contact', 'Contact'], ['my-event', 'My event']].map(([h, l]) => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>`;
+const siteHead = cur => { navAt = cur; return ''; }; // each website page says which menu entry it belongs to
 const siteFoot = () => `<footer><div class="row between"><a class="brand" href="#home">${BRAND}</a><span>${esc(S.settings.phone)}</span><span>${esc(S.settings.email)}</span><a href="#privacy">Privacy</a></div></footer>`;
 const gallery = () => `<div class="gal">${S.ensembles.map(e => `<article>${clip(e)}<h3><a href="#ensemble-${esc(e.id)}">${esc(e.name)}</a></h3><span class="dim">${esc(e.line)}</span></article>`).join('')}</div>`;
 const NETS = [['instagram', 'Instagram', 'Rehearsals and event photos'], ['youtube', 'YouTube', 'Full performance videos'], ['facebook', 'Facebook', 'News and reviews'], ['tiktok', 'TikTok', 'Short clips']];
@@ -126,7 +128,7 @@ const repList = b => `<div class="genres" data-id="${esc(b.id)}">${genres().map(
 
 // ---------- Administrator ----------
 const ADMIN = [['quotes', 'Quick quote'], ['events', 'Confirmed events'], ['calendar', 'Calendar'], ['ensembles', 'Ensembles'], ['artists', 'Other artists'], ['clients', 'Client info'], ['repertoire', 'Repertoire list'], ['payments', 'Payments'], ['settings', 'Settings']];
-const shell = (links, cur, body) => `<div class="desk"><aside class="side"><a class="brand" href="#home">${BRAND}</a><nav aria-label="Sections">${links.map(([h, l, n]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${l}${n ? `<b>${n}</b>` : ''}</a>`).join('')}</nav></aside><main class="work">${body}</main></div>`;
+const shell = (links, cur, body) => `<div class="desk"><aside class="side"><nav aria-label="Sections">${links.map(([h, l, n]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${l}${n ? `<b>${n}</b>` : ''}</a>`).join('')}</nav></aside><main class="work">${body}</main></div>`;
 const head = (t, extra = '') => `<div class="head"><h1>${t}</h1><div class="row">${extra}</div></div>`;
 const confirmed = () => S.bookings.filter(b => b.status === 'confirmed').sort(byDate);
 const toDo = () => [[!S.mailReady, 'Email isn’t connected yet, so nothing can be sent. Add RESEND_API_KEY and MAIL_FROM on Render.'], [!S.settings.phone && !S.settings.email, 'Add a phone number or email for visitors.'], [!S.settings.payInfo, 'Write how clients pay the deposit.'], [!NETS.some(([k]) => S.settings[k]), 'Add your social media links.'], [!S.ensembles.some(e => e.videos.length), 'Add a video link to your ensembles, and check their starting prices.'], [!S.artists.length, 'Add your musicians, with the email they will sign in with.']].filter(x => x[0]).map(x => x[1]);
@@ -211,6 +213,10 @@ const musician = {
     return `<p><a href="#musician-events">All your events</a></p>` + head(esc(b.title), b.acked ? '<span class="tag ok">You said yes</span>' : `<button class="go" data-act="ack" data-id="${esc(b.id)}">Yes, I will be there</button>`) + sheet(b) + `<h2>Playing with you</h2><ul class="list">${b.with.map(a => `<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join('') || '<li>Nobody else is assigned yet</li>'}</ul>`; },
 };
 
+// The browser tab: gig-helper | <where you are>
+const PAGES = { ...Object.fromEntries(NAV), thanks: 'Request a quote', privacy: 'Privacy', 'sign-in': 'Sign in' };
+const setTitle = where => { document.title = `gig-helper | ${where}`; };
+
 // ---------- Which page to show. The address only picks a page: what is on it comes from the server's answer ----------
 let last;
 function render() {
@@ -219,11 +225,14 @@ function render() {
     const V = m[1] === 'admin' ? admin : musician, k = Object.hasOwn(V, m[2]) ? m[2] : m[1] === 'admin' ? 'quotes' : 'calendar', due = m[1] === 'admin' && S.bookings.filter(b => b.status === 'request' || followDue(b)).length;
     const links = m[1] === 'admin' ? ADMIN.map(([a, l]) => [`admin-${a}`, l, a === 'quotes' ? due : a === 'clients' ? S.messages.length : a === 'settings' && !S.me.demo ? toDo().length : 0]) : [['musician-calendar', 'Calendar'], ['musician-events', 'Event details', gigs().filter(b => !b.acked && b.date >= S.today).length]];
     const b = k === 'event' && S.bookings.find(x => x.id === m[3]);
+    setTitle(b ? b.title : tr(m[1] === 'admin' ? ADMIN.find(x => x[0] === k)?.[1] || 'Confirmed events' : k === 'calendar' ? 'Calendar' : 'Event details'));
     html = shell(links, `${m[1]}-${k === 'event' ? b && b.status !== 'confirmed' ? 'quotes' : 'events' : k}`, V[k](m[3]));
   } else {
     const e = h.match(/^ensemble-(.+)$/), page = m ? S.me.email ? 'home' : 'sign-in' : h;
+    const shown = e && by('ensembles', e[1]); setTitle(tr(shown ? shown.name : e ? 'Ensembles' : Object.hasOwn(PAGES, page) ? PAGES[page] : 'Home'));
     html = `<div>${e ? client.ensemble(e[1]) : (Object.hasOwn(client, page) && page !== 'ensemble' ? client[page] : client.home)()}${siteFoot()}</div>`;
   }
+  if (m && S.me[m[1]]) navAt = null;
   bar(); app.innerHTML = html;
   if (last !== h) { if (last !== undefined) scrollTo(0, 0); last = h; $('.side [aria-current], .site nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 }
