@@ -1,5 +1,4 @@
-// Illustrated placeholder pictures and the sample "video" player.
-// Replace these with real photos and videos when they are ready.
+// Illustrated placeholder pictures. Replace them with real photos when they are ready.
 
 const HALF = 'C22,0 42,8 43,30 C45,44 36,48 40,58 C27,64 26,90 42,100 C41,106 53,116 53,138 C53,165 28,176 0,176';
 const BODY = `M0,0 ${HALF} C-28,176 -53,165 -53,138 C-53,116 -41,106 -42,100 C-26,90 -27,64 -40,58 C-36,48 -45,44 -43,30 C-42,8 -22,0 0,0Z`;
@@ -35,6 +34,27 @@ function bow(x, y, s, r) {
     <path d="M3.6,72 L5.4,98" stroke="#e3dde6" stroke-width="6.4"/><path d="M3.8,77 l3,-.4 M4.2,83 l3,-.4 M4.6,89 l3,-.4" stroke="#8f8496" stroke-width="1"/>
     <path d="M-10,98 H4 L8,124 H1 C-3,124 -2,115 -8,113Z" fill="#17101a"/><path d="M-11,95 H-2 V102 H-10Z" fill="url(#brass)"/><circle cx="0" cy="110" r="2.6" fill="#f2eef4"/>
     <path d="M6.8,126 L7.8,138" stroke="#17101a" stroke-width="6.6"/><path d="M6.8,126 L7,129 M7.6,135 L7.9,139" stroke="#f0c56c" stroke-width="7"/>`);
+}
+// Venezuelan cuatro: four nylon strings, small guitar body, wooden plate around the sound hole. Strummed, so it has no bow.
+const CHALF = 'C12,-1 18,3 27,3 C45,3 51,18 46,36 C42,50 41,56 49,68 C59,82 69,97 67,119 C64,150 34,168 0,168';
+const CUATRO = `M0,0 ${CHALF} C-34,168 -64,150 -67,119 C-69,97 -59,82 -49,68 C-41,56 -42,50 -46,36 C-51,18 -45,3 -27,3 C-18,3 -12,-1 0,0Z`;
+function cuatro(x, y, s, r) {
+  const frets = [0, 11, 21.5, 31.5, 41, 50, 58.5, 66.5, 74, 81, 87.5].map(d => { const w = 8 + d / 75; return `M${-w},${-88 + d} H${w}`; }).join(' ');
+  const strs = [-5.4, -1.8, 1.8, 5.4], pegs = [-128, -108];
+  return at(x, y, s, r, `
+    <path d="${CUATRO}" transform="translate(7 6)" fill="#12060f" opacity=".45"/>
+    <path d="${CUATRO}" fill="url(#pale)" stroke="#5a2412" stroke-width="4.4"/>
+    <path d="M0,0 ${CHALF}Z" fill="#7a2c10" opacity=".14"/>
+    <path d="M-41,22 C-40,12 -32,9 -24,9 M-61,118 C-62,102 -56,90 -49,81" fill="none" stroke="#fff3d6" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+    <path d="M-10,34 C-34,32 -38,52 -32,66 C-26,80 -37,92 -28,104 C-20,112 20,112 28,104 C37,92 26,80 32,66 C38,52 34,32 10,34Z" fill="#7d3115" stroke="#4a1a0c" stroke-width="1.4"/>
+    <circle cy="68" r="17" fill="#1c0a08"/><circle cy="68" r="19.5" fill="none" stroke="#f6dcae" stroke-width="1.8" stroke-dasharray="2.4 1.8"/>
+    <path d="M-8,-90 H8 L9.4,8 H-9.4Z" fill="#1b1016"/><path d="M-9.4,8 H9.4 L9.8,40 H-9.8Z" fill="#7d3115"/><path d="${frets}" stroke="#d9c7b6" stroke-width="1"/>${[-42, -20, -7].map(c => `<circle cy="${c}" r="1.7" fill="#f6eee6"/>`).join('')}
+    <path d="M-8,-90 L-12,-99 L-11,-138 Q-6,-147 0,-141 Q6,-147 11,-138 L12,-99 L8,-90Z" fill="url(#wood)" stroke="#3a100a" stroke-width="1.6"/>
+    <path d="M-6,-133 V-103 M6,-133 V-103" stroke="#2a0f0a" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="${pegs.map(p => `M-12,${p} h-7 M12,${p} h7`).join(' ')}" stroke="#d9d3da" stroke-width="2.4"/><path d="${pegs.map(p => `M-21,${p - 3} v6 M21,${p - 3} v6`).join(' ')}" stroke="#f6eee6" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M-8.5,-90.5 h17" stroke="#f6eee6" stroke-width="2.6"/>
+    <path d="M-25,128 h50 v8 h-50Z" fill="#4a1a0c"/><path d="M-11,130 h22" stroke="#f6eee6" stroke-width="2"/>
+    <g class="str"><path d="${strs.map(p => `M${p},-90 L${p * 1.55},130`).join(' ')}" fill="none" stroke="#fffaf0" stroke-width="1.1"/></g>`);
 }
 function guitar(x, y, s, r) {
   return at(x, y, s, r, `
@@ -101,58 +121,38 @@ const backs = {
   loft: `<rect width="640" height="400" fill="#c98b84"/>${[40, 240, 440].map(x => `<rect x="${x}" y="30" width="160" height="220" fill="url(#noon)"/><path d="M${x + 80},30 v220 M${x},104 h160 M${x},178 h160" stroke="#5a2b38" stroke-width="6"/><rect x="${x}" y="30" width="160" height="220" fill="none" stroke="#5a2b38" stroke-width="8"/>`).join('')}<rect y="314" width="640" height="86" fill="#6e3340"/>`,
 };
 const casts = {
-  quartet: ['garden', () => strings(110, 190, .84, -10, { chin: true }) + strings(248, 188, .84, 6, { wood: 'amberw', chin: true }) + strings(388, 176, .96, -5, { wood: 'wood', chin: true }) + strings(532, 160, 1.2, 8, { wood: 'deep', pin: true }) + bow(40, 252, .84, -8) + bow(196, 374, .84, 86) + bow(316, 256, .9, 5) + bow(608, 240, 1.08, -5)],
-  trio: ['hall', () => strings(150, 186, .95, -8, { chin: true }) + strings(312, 178, 1.02, 5, { wood: 'amberw', chin: true }) + strings(486, 150, 1.25, 6, { wood: 'deep', pin: true }) + bow(62, 254, .95, 11) + bow(382, 250, .95, -7) + bow(588, 236, 1.12, 7)],
-  duo: ['chapel', () => strings(206, 182, 1.1, -10, { chin: true, wood: 'amberw' }) + strings(424, 142, 1.4, 7, { pin: true }) + bow(116, 252, 1.02, 13) + bow(532, 232, 1.22, -9)],
-  jazz: ['club', () => piano(36, 140, 1) + strings(364, 146, 1.32, 4, { wood: 'deep', pin: true }) + drums(456, 206, .86)],
-  spanish: ['terrace', () => guitar(230, 176, 1.12, -14) + strings(440, 176, 1.1, 10, { chin: true }) + bow(542, 252, 1.02, -14)],
+  quartet: ['garden', () => strings(110, 190, .84, -10, { chin: true }) + strings(248, 188, .84, 6, { wood: 'amberw', chin: true }) + strings(388, 176, .96, -5, { wood: 'wood', chin: true }) + strings(532, 180, 1.2, 8, { wood: 'deep', pin: true }) + bow(40, 252, .84, -8) + bow(196, 374, .84, 86) + bow(316, 256, .9, 5) + bow(608, 240, 1.08, -5)],
+  trio: ['hall', () => strings(150, 186, .95, -8, { chin: true }) + strings(312, 178, 1.02, 5, { wood: 'amberw', chin: true }) + strings(486, 180, 1.2, 6, { wood: 'deep', pin: true }) + bow(62, 254, .95, 11) + bow(382, 250, .95, -7) + bow(588, 236, 1.12, 7)],
+  duo: ['chapel', () => strings(206, 182, 1.1, -10, { chin: true, wood: 'amberw' }) + strings(424, 180, 1.2, 7, { pin: true }) + bow(116, 252, 1.02, 13) + bow(532, 232, 1.22, -9)],
+  jazz: ['club', () => piano(36, 140, 1) + strings(364, 180, 1.2, 4, { wood: 'deep', pin: true }) + drums(456, 206, .86)],
+  spanish: ['terrace', () => guitar(230, 194, 1.04, -14) + strings(440, 176, 1.1, 10, { chin: true }) + bow(542, 252, 1.02, -14)],
   harp: ['loft', () => harp(166, 52, 1.1) + strings(446, 180, 1.1, 9, { chin: true }) + bow(552, 252, 1.02, 10)],
-  violin: ['hall', () => strings(320, 172, 1.28, 14, { chin: true }) + bow(446, 238, 1.16, -11)], cello: ['chapel', () => strings(320, 142, 1.42, 8, { pin: true }) + bow(456, 226, 1.26, 9)],
-  viola: ['garden', () => strings(320, 172, 1.28, -12, { wood: 'deep', chin: true }) + bow(196, 242, 1.16, 12)], piano: ['loft', () => piano(196, 136, 1.06)],
-  solharp: ['hall', () => harp(256, 44, 1.14)], guitar: ['terrace', () => guitar(320, 180, 1.24, 14)], bass: ['club', () => strings(320, 136, 1.46, -5, { wood: 'deep', pin: true })],
+  violin: ['hall', () => strings(320, 180, 1.2, 14, { chin: true }) + bow(446, 238, 1.16, -11)], cello: ['chapel', () => strings(320, 180, 1.2, 8, { pin: true }) + bow(456, 226, 1.26, 9)],
+  viola: ['garden', () => strings(320, 180, 1.2, -12, { wood: 'deep', chin: true }) + bow(196, 242, 1.16, 12)], piano: ['loft', () => piano(196, 136, 1.06)],
+  solharp: ['hall', () => harp(256, 44, 1.14)], guitar: ['terrace', () => guitar(320, 196, 1.06, 14)], bass: ['club', () => strings(320, 180, 1.2, -5, { wood: 'deep', pin: true })],
   drums: ['club', () => drums(212, 142, 1.16)], voice: ['club', () => mic(320, 96, 1)], dj: ['club', () => decks(160, 206, 1)],
 };
 const scene = (k, label = '') => `<svg class="scene" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${backs[casts[k][0]]}${casts[k][1]()}</svg>`;
 
+// Two layers: the background may be cropped to fill any screen, the instruments in front are always shown whole.
 const heroArt = () => {
   const win = [...Array(7)].map((_, i) => arch(596 + i * 62, 506, 34, 74, '#ffe0ae')).join('');
-  return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and violin in front of a villa lit for an evening party">
+  return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a cello and a cuatro in front of a villa lit for an evening party">
   <rect width="1440" height="900" fill="url(#dusk)"/><circle cx="640" cy="210" r="46" fill="#ffe9d6"/>
   <path d="M0,500 Q240,390 520,470 T1000,430 T1440,470 V900 H0Z" fill="#a9486a"/><path d="M0,570 Q260,480 560,560 T1440,520 V900 H0Z" fill="#7b2b50"/>
   <path d="M560,640 V480 H1060 V640Z" fill="#552042"/><path d="M546,482 L600,438 H1020 L1074,482Z" fill="#3b1230"/><path d="M760,440 V392 H860 V440Z" fill="#552042"/><path d="M748,394 L810,360 L872,394Z" fill="#3b1230"/>${arch(792, 402, 36, 38, '#ffe0ae')}${win}
   ${[60, 150, 226, 470, 1120, 1210, 1330].map((x, i) => `<path d="M${x},680 Q${x - 26},${500 - i % 3 * 40} ${x},${400 - i % 3 * 46} Q${x + 26},${500 - i % 3 * 40} ${x},680Z" fill="${i % 2 ? '#431436' : '#54193f'}"/>`).join('')}
   <path d="M0,650 Q500,600 1440,640 V900 H0Z" fill="#431436"/><path d="M640,630 Q700,640 540,900 H1010 Q850,700 900,630Z" fill="#d98784" opacity=".5"/>
   <path d="M0,800 Q700,740 1440,790 V900 H0Z" fill="#260a20"/>${bulbs(1440, 170, 30, 50)}
-  ${strings(1000, 520, 1.6, -20, { wood: 'amberw', chin: true })}${strings(1226, 452, 2.38, 10, { pin: true })}${bow(896, 690, 1.4, -15)}${bow(1376, 610, 1.9, -7)}</svg>`;
+  </svg><svg class="scene front" viewBox="810 96 630 804" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+  ${cuatro(1000, 540, 1.75, -18)}${strings(1226, 452, 2.38, 10, { pin: true })}${bow(1376, 610, 1.9, -7)}</svg>`;
 };
 
-// ---- Sample "videos": animated illustration plus a synthesised public-domain melody ----
-const TUNES = {
-  canon: { name: 'Canon in D, Pachelbel', bpm: 92, voice: 'bow', a: 'F#5:2 E5:2 D5:2 C#5:2 B4:2 A4:2 B4:2 C#5:2 D5:2 C#5:2 B4:2 A4:2 G4:2 F#4:2 G4:2 E4:2 D5:1 F#5:1 A5:1 G5:1 F#5:1 D5:1 F#5:1 E5:1 D5:1 B4:1 D5:1 A5:1 G5:1 B5:1 A5:1 G5:1 F#5:4', b: 'D3:2 A2:2 B2:2 F#2:2 G2:2 D2:2 G2:2 A2:2 D3:2 A2:2 B2:2 F#2:2 G2:2 D2:2 G2:2 A2:2 D3:2 A2:2 B2:2 F#2:2 G2:2 D2:2 G2:2 A2:2 D3:4' },
-  ode: { name: 'Ode to Joy, Beethoven', bpm: 112, voice: 'bow', a: 'F#4:1 F#4:1 G4:1 A4:1 A4:1 G4:1 F#4:1 E4:1 D4:1 D4:1 E4:1 F#4:1 F#4:1.5 E4:.5 E4:2 F#4:1 F#4:1 G4:1 A4:1 A4:1 G4:1 F#4:1 E4:1 D4:1 D4:1 E4:1 F#4:1 E4:1.5 D4:.5 D4:2', b: 'D3:4 A2:4 B2:4 A2:4 D3:4 A2:4 B2:4 A2:2 D3:2' },
-  minuet: { name: 'Minuet in G, Petzold', bpm: 126, voice: 'bow', a: 'D5:1 G4:.5 A4:.5 B4:.5 C5:.5 D5:1 G4:1 G4:1 E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1 G4:1 G4:1 C5:1 D5:.5 C5:.5 B4:.5 A4:.5 B4:1 C5:.5 B4:.5 A4:.5 G4:.5 F#4:1 G4:.5 A4:.5 B4:.5 G4:.5 A4:3', b: 'G2:3 B2:3 C3:3 B2:3 A2:3 G2:3 D3:3 D2:3' },
-  saints: { name: 'When the Saints, traditional', bpm: 168, voice: 'keys', a: 'C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:5 E4:1 E4:1 D4:1 C4:3 C4:1 E4:2 G4:1 G4:1 F4:4 E4:1 F4:1 G4:2 E4:2 C4:2 D4:2 C4:4', b: 'C3:1 G2:1 A2:1 C3:1 E3:1 G2:1 A2:1 C3:1 E3:1 G2:1 A2:1 C3:1 E3:1 G2:1 A2:1 C3:1 E3:1 G2:1 A2:1 C3:1 E3:1 G2:1 A2:1 C3:1 G2:1 B2:1 D3:1 G2:1 C3:1 E3:1 G3:1 E3:1 C3:1 E3:1 G3:1 E3:1 F2:1 A2:1 C3:1 F2:1 C3:1 E3:1 G3:1 E3:1 C3:1 A2:1 G2:1 B2:1 C3:4' },
-  romance: { name: 'Romance, traditional', bpm: 150, voice: 'pluck', a: 'B4:2 B4:2 B4:2 B4:2 A4:2 G4:2 G4:2 F#4:2 E4:2 E4:2 G4:2 B4:2 E5:2 E5:2 E5:2 E5:2 D5:2 C5:2 C5:2 B4:2 A4:2 A4:2 B4:2 C5:2 B4:6', b: 'E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 E2:1 B3:1 G3:1 B3:1 G3:1 B3:1 A2:1 C4:1 A3:1 C4:1 A3:1 C4:1 A2:1 C4:1 A3:1 C4:1 A3:1 C4:1 E2:6' },
-  green: { name: 'Greensleeves, traditional', bpm: 138, voice: 'pluck', a: 'A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:2 A4:1 A4:1.5 G#4:.5 A4:1 B4:2 G#4:1 E4:2 A4:1 C5:2 D5:1 E5:1.5 F5:.5 E5:1 D5:2 B4:1 G4:1.5 A4:.5 B4:1 C5:1.5 B4:.5 A4:1 G#4:1.5 F#4:.5 G#4:1 A4:4', b: 'R:1 A2:3 A2:3 G2:3 G2:3 A2:3 F2:3 E2:3 E2:3 A2:3 A2:3 G2:3 G2:3 A2:3 E2:3 A2:4' },
+// Platform icons for the social media links, 24 x 24
+const NETICON = {
+  instagram: '<rect x="2.5" y="2.5" width="19" height="19" rx="5.4" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/>',
+  youtube: '<path d="M4.6,4.6 Q12,3.8 19.4,4.6 Q22.3,4.9 22.7,7.8 Q23.2,12 22.7,16.2 Q22.3,19.1 19.4,19.4 Q12,20.2 4.6,19.4 Q1.7,19.1 1.3,16.2 Q0.8,12 1.3,7.8 Q1.7,4.9 4.6,4.6Z M9.7,8.2 V15.8 L16.2,12Z" fill="currentColor" fill-rule="evenodd"/>',
+  facebook: '<path d="M12,1 A11,11 0 0 0 10.3,22.9 V15.2 H7.5 V12 H10.3 V9.6 C10.3,6.8 11.9,5.3 14.4,5.3 C15.6,5.3 16.8,5.5 16.8,5.5 V8.2 H15.4 C14.1,8.2 13.7,9 13.7,9.9 V12 H16.7 L16.2,15.2 H13.7 V22.9 A11,11 0 0 0 12,1Z" fill="currentColor"/>',
+  tiktok: '<path d="M12.4,1.5 H16 C16.2,4.3 17.9,6.1 20.6,6.4 V10 C18.9,10 17.4,9.5 16,8.6 V15.6 C16,19.8 13,22.5 9.4,22.5 C5.6,22.5 3,19.7 3,16.3 C3,12.5 6.2,9.7 10.2,10.2 V13.9 C8.2,13.4 6.7,14.6 6.7,16.3 C6.7,17.8 7.9,18.9 9.4,18.9 C11.2,18.9 12.4,17.7 12.4,15.6Z" fill="currentColor"/>',
 };
-const parse = (t, bpm) => { let c = 0; return t.split(' ').map(n => { const [p, l] = n.split(':'), d = l * 60 / bpm, o = { t: c, d, f: 0 }; c += d; const m = p.match(/^([A-G])(#?)(\d)$/); if (m) o.f = 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + (m[3] - 4) * 12 - 9) / 12); return o; }); };
-const player = { ctx: null, timer: 0, len: 0, t0: 0 };
-const lenOf = k => { const n = parse(TUNES[k].a, TUNES[k].bpm).at(-1); return n.t + n.d; };
-const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-function stopClip() { clearInterval(player.timer); player.ctx?.close().catch(() => {}); player.ctx = null; }
-function startClip(k) {
-  stopClip();
-  const T = TUNES[k], ctx = player.ctx = new (window.AudioContext || window.webkitAudioContext)(), out = ctx.createGain();
-  out.gain.value = .5; out.connect(ctx.destination); player.t0 = ctx.currentTime + .15; player.len = lenOf(k);
-  const play = (n, vol) => {
-    if (!n.f) return;
-    const g = ctx.createGain(), lp = ctx.createBiquadFilter(), t = player.t0 + n.t, bow = T.voice === 'bow', end = t + (bow ? n.d + .12 : Math.max(n.d, 1.1));
-    lp.type = 'lowpass'; lp.frequency.value = bow ? 2100 : 3000; g.connect(lp); lp.connect(out);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + (bow ? .09 : .008));
-    if (bow) { g.gain.setValueAtTime(vol * .85, t + Math.max(n.d - .05, .1)); g.gain.linearRampToValueAtTime(0, end); } else g.gain.exponentialRampToValueAtTime(.001, end);
-    for (const [type, mul, det] of bow ? [['sawtooth', 1, -5], ['sawtooth', 1, 6]] : [['triangle', 1, 0], ['sine', 2, 3]]) {
-      const o = ctx.createOscillator(); o.type = type; o.frequency.value = n.f * mul; o.detune.value = det; o.connect(g); o.start(t); o.stop(end + .02);
-    }
-  };
-  parse(T.a, T.bpm).forEach(n => play(n, .2)); parse(T.b, T.bpm).forEach(n => play(n, .15));
-}
+const netIcon = k => `<svg class="net" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">${NETICON[k]}</svg>`;

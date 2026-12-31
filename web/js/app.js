@@ -65,12 +65,13 @@ function editor(title, list, vals, fn, extra = '', button = 'Save') { onSave = f
 const sure = (title, text, label, fn) => { onSave = fn; show(title, `<p class="mt1">${esc(text)}</p><form id="ed"><button class="go">${esc(label)}</button></form>`); };
 // A YouTube or Vimeo link plays on the site; anything else opens its own page
 const embed = u => { let m; if (m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])/)) return `https://www.youtube-nocookie.com/embed/${m[1]}`; if (m = u.match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d{6,12})(?!\d)/)) return `https://player.vimeo.com/video/${m[1]}`; return ''; };
+// Sample videos, shown until an ensemble or artist has its own: Brenda Rengel, from brendarengel.com
+const SAMPLES = [['La Reina y el Rey', 'Rh1uABZmFA4'], ['Noche', 'lU8s6U_u61k'], ['El Nené Chimbanglero', 'dA0T1hNIHPU'], ['Infancia', 'Um0dVYv2dbM']].map(([t, id]) => ({ title: `Brenda Rengel: ${t}`, url: `https://www.youtube.com/watch?v=${id}` }));
 function clip(x) {
-  const v = x.videos.find(v => embed(v.url));
-  return v ? `<div class="pic">${scene(artOf(x))}<button class="play" data-act="video" data-url="${esc(v.url)}" data-title="${esc(v.title)}" aria-label="${esc(v.title)}"><i></i><span>Video</span></button></div>`
-    : `<div class="pic">${scene(artOf(x))}<button class="play" data-act="film" data-key="${esc(artOf(x))}" data-tune="${esc(tuneOf(x))}" data-title="${esc(x.name)}" aria-label="Play sample clip: ${esc(x.name)}"><i></i><span>Sample clip, ${clock(lenOf(tuneOf(x)))}</span></button></div>`;
+  const own = x.videos.find(v => embed(v.url)), v = own || SAMPLES[Math.max(0, (S.ensembles.includes(x) ? S.ensembles : S.artists).indexOf(x)) % SAMPLES.length];
+  return `<div class="pic">${scene(artOf(x))}<button class="play" data-act="video" data-url="${esc(v.url)}" data-title="${esc(v.title)}" ${own ? '' : 'data-sample="1"'} aria-label="${own ? esc(v.title) : `Play sample video: ${esc(v.title)}`}"><i></i><span>${own ? 'Video' : 'Sample video'}</span></button></div>`;
 }
-const artOf = x => Object.hasOwn(casts, x.art) ? x.art : 'quartet', tuneOf = x => Object.hasOwn(TUNES, x.tune) ? x.tune : 'canon';
+const artOf = x => Object.hasOwn(casts, x.art) ? x.art : 'quartet';
 const videoLinks = (x, list) => x.videos.map((v, i) => `<li><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer" data-typed>${esc(v.title)}</a>${list ? `<button class="txt" data-act="delvid" data-list="${list}" data-id="${esc(x.id)}" data-i="${i}">Remove</button>` : ''}</li>`).join('');
 const dt = d => d ? `<div class="dt">${fdate(d, { month: 'short' })}<b>${D(d).getDate()}</b>${fdate(d, { weekday: 'short' })}</div>` : '<div class="dt">–</div>';
 const statusTag = b => b.status === 'confirmed' ? '<span class="tag ok">Confirmed</span>' : `<span class="tag">${{ request: 'New request', sent: 'Quote sent', accepted: 'Accepted' }[b.status]}</span>`;
@@ -92,7 +93,7 @@ const siteHead = cur => { navAt = cur; return ''; }; // each website page says w
 const siteFoot = () => `<footer><div class="row between"><a class="brand" href="#home">${BRAND}</a><span>${esc(S.settings.phone)}</span><span>${esc(S.settings.email)}</span><a href="#privacy">Privacy</a></div></footer>`;
 const gallery = () => `<div class="gal">${S.ensembles.map(e => `<article>${clip(e)}<h3><a href="#ensemble-${esc(e.id)}">${esc(e.name)}</a></h3><span class="dim">${esc(e.line)}</span></article>`).join('')}</div>`;
 const NETS = [['instagram', 'Instagram', 'Rehearsals and event photos'], ['youtube', 'YouTube', 'Full performance videos'], ['facebook', 'Facebook', 'News and reviews'], ['tiktok', 'TikTok', 'Short clips']];
-const social = () => { const l = NETS.filter(([k]) => safeUrl(S.settings[k])); return l.length ? `<ul class="social">${l.map(([k, n, t]) => `<li><a href="${esc(safeUrl(S.settings[k]))}" target="_blank" rel="noopener noreferrer"><b>${n}</b></a><small>${t}</small></li>`).join('')}</ul>` : ''; };
+const social = () => { const l = NETS.filter(([k]) => safeUrl(S.settings[k])); return l.length ? `<ul class="social">${l.map(([k, n, t]) => `<li><a href="${esc(safeUrl(S.settings[k]))}" target="_blank" rel="noopener noreferrer">${netIcon(k)}<span><b>${n}</b><small>${t}</small></span></a></li>`).join('')}</ul>` : ''; };
 const quoteCta = `<section class="band dark"><div class="row between"><h2 class="m0">Tell us the date and the place</h2><a class="btn go" href="#quote">Request a quote</a></div></section>`;
 const signIn = why => `${siteHead('my-event')}<section class="band"><div class="narrow"><h1>Sign in</h1><p>${why || 'For clients with a quote, our musicians and the administrator. Use the email address we have on file and we will send you a code.'}</p>${DR.code ? `<form id="code" class="grid"><p class="w6 m0">${esc(DR.code.message)}</p>${field({ k: 'code', l: '6-digit code', w: 'w6', req: 1, max: 9, auto: 'one-time-code' }, 'code', DR.code.test || '')}<div class="w6 row"><button class="go">Sign in</button><button type="button" class="txt" data-act="recode">Use another email</button></div></form>` : `<form id="start" class="grid">${field({ k: 'email', l: 'Email', type: 'email', w: 'w6', req: 1, auto: 'email' }, 'start', '')}<div class="w6"><button class="go">Send me a code</button></div></form>`}</div></section>`;
 const client = {
@@ -257,14 +258,7 @@ const act = {
   demoexit: async () => { DR = {}; month = null; if (await send('POST', '/demo/exit', {}, false)) go('admin-quotes'); },
   demoreset: () => sure('Reset the demo?', 'This puts all the sample data back and removes anything you added. The real site is not touched.', 'Reset demo', () => send('POST', '/demo/reset')),
   testmail: () => send('POST', '/demo/test-email'),
-  video: d => { show(d.title, `<div class="pic mt1"><iframe class="frame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(d.title)}" src="${esc(embed(d.url))}"></iframe></div>`, 'film'); },
-  film: d => {
-    show(d.title, `<div class="pic on-air mt1" id="stage">${scene(d.key)}</div><div class="row mt1"><button data-act="pp" id="pp">Pause</button><div class="bar"><i id="pos"></i></div><span id="tm">0:00</span></div><p class="dim mt1">${esc(TUNES[d.tune].name)}. Placeholder animation with computer-made sound. Real videos are coming soon.</p>`, 'film');
-    act.pp.clip = { ...d };
-    try { startClip(d.tune); } catch { toast('This browser blocked the sound.'); return; }
-    player.timer = setInterval(() => { const p = Math.max(0, player.ctx.currentTime - player.t0); if (p >= player.len) { endClip(); return; } $('#pos').style.width = p / player.len * 100 + '%'; $('#tm').textContent = `${clock(p)} / ${clock(player.len)}`; }, 200);
-  },
-  pp: () => { const c = player.ctx, on = $('#stage'); if (!c) return act.film(act.pp.clip); if (c.state === 'running') { c.suspend(); on.classList.remove('on-air'); $('#pp').textContent = 'Play'; } else { c.resume(); on.classList.add('on-air'); $('#pp').textContent = 'Pause'; } },
+  video: d => { show(d.title, `<div class="pic mt1"><iframe class="frame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(d.title)}" src="${esc(embed(d.url))}"></iframe></div>${d.sample ? '<p class="dim mt1">Sample video. Our own videos are coming soon.</p>' : ''}`, 'film'); },
   ask: d => { DR.ask = { ...DR.ask, ens: d.id }; go('quote'); },
   myaccept: d => { const b = by('bookings', d.id); sure('Accept this quote', `${b.title}: ${money(b.total)}, ${money(b.dep)} deposit.`, 'Accept this quote', () => send('POST', `/my-events/${d.id}/accept`, { total: b.total })); },
   ack: d => send('POST', `/gigs/${d.id}/yes`),
@@ -288,7 +282,6 @@ const act = {
   addrep: () => editor('Add piece', [{ k: 'title', l: 'Title', req: 1 }, { k: 'by', l: 'Composer or artist', max: 120 }, { k: 'genre', l: 'Genre', w: 'w6', req: 1, max: 60, hint: genres().join(', ') }], { genre: genres()[0] }, v => send('PUT', '/admin/repertoire/new', v)),
   delrep: d => { const r = by('repertoire', d.id); sure('Delete this entry?', r.title, 'Delete', () => send('DELETE', `/admin/repertoire/${d.id}`)); },
 };
-function endClip() { stopClip(); $('#stage')?.classList.remove('on-air'); if ($('#pp')) $('#pp').textContent = 'Play again'; if ($('#pos')) $('#pos').style.width = '100%'; }
 
 // ---------- Forms ----------
 const submit = {
@@ -319,7 +312,7 @@ document.addEventListener('change', async e => {
   if (t.classList.contains('pick')) { const b = by('bookings', t.closest('[data-id]').dataset.id); b.rep = t.checked ? [...b.rep, t.value] : b.rep.filter(x => x !== t.value); saveMusic(b); const s = $('.steps li:last-child'); s.classList.toggle('on', !!b.rep.length); s.querySelector('small').textContent = b.rep.length ? `${b.rep.length} pieces chosen` : 'Not chosen yet'; }
 });
 document.addEventListener('langchange', () => { if (S) render(); });
-dlg.addEventListener('close', () => { if (dlg.open) return; stopClip(); onSave = null; document.body.append($('#toast')); dlg.innerHTML = ''; });
+dlg.addEventListener('close', () => { if (dlg.open) return; onSave = null; document.body.append($('#toast')); dlg.innerHTML = ''; });
 addEventListener('hashchange', () => { month = null; if (dlg.open) dlg.close(); render(); });
 load().catch(e => { app.innerHTML = '<p class="loading"></p>'; app.firstChild.textContent = e.message; });
 }
